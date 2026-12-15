@@ -6,13 +6,13 @@ interface AutismTruthsLogoProps {
 
 export default function AutismTruthsLogo({ compact = false }: AutismTruthsLogoProps) {
   return (
-    <div className="inline-flex items-center gap-3 select-none group">
+    <div className="inline-flex items-center gap-3.5 select-none group">
       {/* Modernized crisp vector version of the original red Autism Truths puzzle piece */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${compact ? "w-9 h-9" : "w-11 h-11 sm:w-12 sm:h-12"} shrink-0 transition-transform duration-300 group-hover:scale-105`}
+        className={`${compact ? "w-9 h-9" : "w-14 h-14 sm:w-16 sm:h-16"} shrink-0 transition-transform duration-300 group-hover:scale-105`}
         aria-hidden="true"
       >
         <defs>
@@ -34,11 +34,15 @@ export default function AutismTruthsLogo({ compact = false }: AutismTruthsLogoPr
       </svg>
 
       <div className="flex flex-col leading-none">
-        <span className="font-serif text-[25px] sm:text-[30px] font-extrabold tracking-[-0.03em] text-[#C81919]">
+        <span
+          className={`font-serif font-extrabold tracking-[-0.03em] text-[#C81919] ${
+            compact ? "text-[22px] sm:text-[24px]" : "text-[31px] sm:text-[40px]"
+          }`}
+        >
           Autism<span className="text-[#0A5A78]">Truths</span>
         </span>
         {!compact && (
-          <span className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4E6B7A]">
+          <span className="mt-1.5 text-[10.5px] sm:text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#4E6B7A]">
             Evidence-Based Autism Reference
           </span>
         )}

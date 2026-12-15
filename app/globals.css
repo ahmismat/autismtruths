@@ -555,51 +555,6 @@ mark.at-hl-active {
   color: #ffffff;
 }
 
-@keyframes at-puzzle-sweep {
-  0% {
-    transform: translate3d(-105%, 0, 0);
-  }
-  42% {
-    transform: translate3d(0%, 0, 0);
-  }
-  58% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(105%, 0, 0);
-  }
-}
-
-@keyframes at-puzzle-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.65) rotate(-18deg);
-  }
-  45% {
-    opacity: 1;
-    transform: scale(1.06) rotate(4deg);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.18) rotate(12deg);
-  }
-}
-
-.at-puzzle-band {
-  will-change: transform;
-  transform: translate3d(-105%, 0, 0);
-  animation: at-puzzle-sweep 0.62s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-.at-puzzle-emblem {
-  will-change: transform, opacity;
-  animation: at-puzzle-pop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 @media (max-width: 767px) {
   .at-content table,
   .at-content tbody,

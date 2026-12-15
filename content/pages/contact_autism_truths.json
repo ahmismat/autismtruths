@@ -1,0 +1,15 @@
+{
+  "slug": "contact_autism_truths",
+  "rawTitle": "Contact Form | Autism Truths",
+  "title": "Contact Form",
+  "section": "Contact Autism Truths",
+  "bannerImage": "/assets/images/bg_inner_page_bg1.jpg",
+  "heading": "Contact Form",
+  "isHub": true,
+  "hasComments": false,
+  "bodyHtml": "<div class=\"at-block\"><ul class=\"titlw_sub_list\">\n                                                <li>\n                                                   Questions for Dr. Kairam?  Submit them below\n                                                </li>\n                                                <li class=\"at-res-row\"><div class=\"at-res-main\"><a href=\"mailto:rkairam@gmail.com\" class=\"at-res-title\">rkairam@gmail.com</a></div><div class=\"at-res-actions\"><a href=\"mailto:rkairam@gmail.com\" class=\"at-res-badge at-res-badge-read\">Read →</a></div></li>\n                                                \n                                              </ul>\n<div class=\"at-block\"><form onsubmit=\"return checking();\" action=\"\" method=\"post\" name=\"enqfrm\">\n                                                <fieldset class=\"cont_fielset\">\n                                                  <legend class=\"titlw_sub1\">\n                                                    <h2 class=\"headingFont_title\">Contact Form</h2>\n                                                  </legend>\n                                                  <div class=\"at-block\"><span>*</span>First name</div>\n\n<div class=\"at-block\"><span>*</span>Last name</div>\n\n<div class=\"at-block\"><span>*</span>Email address</div>\n\n<div class=\"at-block\"><span>*</span>Questions and comments</div>\n\n                                                \n                                              </fieldset></form></div></div>",
+  "excerpt": "Questions for Dr. Kairam? Submit them below rkairam@gmail.comRead → Contact Form *First name *Last name *Email address *Questions and comments",
+  "wordCount": 20,
+  "readMinutes": 1,
+  "toc": []
+}

@@ -1,0 +1,87 @@
+{
+  "heroSlides": [
+    {
+      "image": "/assets/images/banner.jpg",
+      "alt": "Autism Truths - Evidence-based information on Autism Spectrum Disorders"
+    },
+    {
+      "image": "/assets/images/banner1.jpg",
+      "alt": "Understanding Autism, Treatments, and Family Support"
+    },
+    {
+      "image": "/assets/images/banner2.jpg",
+      "alt": "Autism Truths Resources for Parents and Families"
+    }
+  ],
+  "miniSlides": [
+    {
+      "image": "/assets/images/mod_2.jpg",
+      "alt": "Autism Truths featured visual"
+    },
+    {
+      "image": "/assets/images/mod_3.jpg",
+      "alt": "Autism Truths featured visual"
+    },
+    {
+      "image": "/assets/images/mod_4.jpg",
+      "alt": "Autism Truths featured visual"
+    },
+    {
+      "image": "/assets/images/mod_5.jpg",
+      "alt": "Autism Truths featured visual"
+    }
+  ],
+  "leftFadingImages": [
+    "/assets/images/mod_name1.jpg",
+    "/assets/images/mod_name2.jpg",
+    "/assets/images/mod_name3.jpg"
+  ],
+  "rightFadingImages": [
+    "/assets/images/mod_name2.jpg",
+    "/assets/images/mod_name3.jpg",
+    "/assets/images/mod_name1.jpg"
+  ],
+  "tickerTitle": "Simon Baron-Cohen",
+  "tickerItems": [
+    {
+      "label": "\"Who is Simon Baron-Cohen?\"",
+      "href": "/WhoisSimonBaronCohen/",
+      "external": false
+    },
+    {
+      "label": "\"Autism in 100 Words\" Simon Baron-Cohen",
+      "href": "/assets/pdf/2.%20Autism%20in%20100%20words_SBC.pdf",
+      "external": false
+    },
+    {
+      "label": "\"Does the Autistic Child Have a Theory of Mind\" Simon Baron-Cohen",
+      "href": "/assets/pdf/3.%20Does%20the%20autistic%20child%20have%20a%20theory%20of%20mind_SBC.pdf",
+      "external": false
+    },
+    {
+      "label": "\"Autism: The Empathizing-Systemizing (E-S) Theory\" Simon Baron-Cohen",
+      "href": "/assets/pdf/4.%20Autism-The%20emphathizing-systemizing%20es%20theory_SBC_ARC.pdf",
+      "external": false
+    },
+    {
+      "label": "\"The Early Identification of Autism: The Checklist for Autism in Toddlers (CHAT)\" Simon Baron-Cohen",
+      "href": "/assets/pdf/5.%20The%20early%20identification%20of%20autism_the%20checklist%20for%20autism%20in%20toddlers_CHAT_SBC.pdf",
+      "external": false
+    },
+    {
+      "label": "\"Talent in Autism: Hyper-systemizing, hyper-systemizing, hyper-attention to detail and sensory hypersensitivity\" Simon Baron-Cohen",
+      "href": "/assets/pdf/6.%20Talent%20in%20autism_hypersystemizing%20hyperattention%20to%20detail%20and%20sensory%20hypersensitivity_SBC.pdf",
+      "external": false
+    },
+    {
+      "label": "\"Predicting Language Outcome in Infants with Autism and Pervasive Developmental Disorder\" Simon Baron-Cohen",
+      "href": "/assets/pdf/7.%20Predicting%20language%20outcome%20in%20infants_SBC.pdf",
+      "external": false
+    }
+  ],
+  "slidesTextBlocks": [
+    "window.onload = function() { featuredcontentslider.init({ id: \"slider1\", //id of main slider DIV contentsource: [\"inline\", \"\"], //Valid values: [\"inline\", \"\"] or [\"ajax\", \"path_to_file\"] toc: \"#increment\", //Valid values: \"#increment\", \"markup\", [\"label1\", \"label2\", etc] nextprev: [\"\", \"\"], //labels for \"prev\" and \"next\" links. Set to \"\" to hide. revealtype: \"click\", //Behavior of pagination links to reveal the slides: \"click\" or \"mouseover\" enablefade: [true, 0.1], //[true/false, fadedegree] autorotate: [false, 3000], //[true/false, pausetime] onChange: function(previndex, curindex){ //event handler fired whenever script changes slide //previndex holds index of last slide viewed b4 current (1=1st slide, 2nd=2nd etc) //curindex holds index of currently shown slide (1=1st slide, 2nd=2nd etc) } }) }",
+    "new fadeshow(fadeimages, 285, 166, 0, 3500, 1, \"L\")",
+    "new fadeshow(fadeimages2, 285, 166, 0, 3500, 1, \"L\")"
+  ]
+}

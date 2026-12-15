@@ -1,0 +1,312 @@
+[
+  {
+    "label": "Alternative Therapies and Medicine",
+    "href": "/assets/pdf/Complementary%20and%20alternative%20treatments.pdf",
+    "external": false
+  },
+  {
+    "label": "Applied Behavioral Analysis",
+    "href": "/ABAAutismSpeaks/",
+    "external": false
+  },
+  {
+    "label": "Asperger's Syndrome",
+    "href": "/aspergerssyndrome/",
+    "external": false
+  },
+  {
+    "label": "Autism in Adults",
+    "href": "/AutisminAdults/",
+    "external": false
+  },
+  {
+    "label": "Behavioral Disorders",
+    "href": "/Behavioraldisorders/",
+    "external": false
+  },
+  {
+    "label": "Cause of Autism",
+    "href": "/causes/",
+    "external": false
+  },
+  {
+    "label": "Chelation Therapy",
+    "href": "/ChelationTherapy/",
+    "external": false
+  },
+  {
+    "label": "Childhood Disintegrative Disorder (CDD)",
+    "href": "/assets/pdf/Frequently%20Asked%20Questions%20about%20Autism%20Spectrum%20Diagnosis_Catherine%20Lord.pdf",
+    "external": false
+  },
+  {
+    "label": "Committee for Preschool Special Education (CPSE)",
+    "href": "/committee_for_preschool_education/",
+    "external": false
+  },
+  {
+    "label": "Co-morbid Conditions",
+    "href": "/co_morbid_conditions/",
+    "external": false
+  },
+  {
+    "label": "Communication",
+    "href": "/Signs_and_Symptoms_of_Autism_Interactive_Autism_Network/",
+    "external": false
+  },
+  {
+    "label": "Cure for Autism",
+    "href": "/Is_There_a_Cure_for_Autism/",
+    "external": false
+  },
+  {
+    "label": "Developmental Milestones",
+    "href": "/assets/pdf/Autism%20Overview-What%20we%20know_Eunice%20Kennedy-Shriver%20National%20Institute%20of%20Child%20Health%20and%20Human%20Development.pdf",
+    "external": false
+  },
+  {
+    "label": "Diagnosis",
+    "href": "/assets/pdf/Frequently%20Asked%20Questions%20about%20Autism%20Spectrum%20Diagnosis_Catherine%20Lord.pdf",
+    "external": false
+  },
+  {
+    "label": "Diagnostic and Statistical Manual of Mental Disorders (DSM-IV-TR®)",
+    "href": "/HowImplementationoftheDSMVwillImpactAutismDSMVTaskForceChairs/",
+    "external": false
+  },
+  {
+    "label": "DSM-V",
+    "href": "/HowImplementationoftheDSMVwillImpactAutismDSMVTaskForceChairs/",
+    "external": false
+  },
+  {
+    "label": "DNA",
+    "href": "/DNA/",
+    "external": false
+  },
+  {
+    "label": "Developmental Screening and Diagnostic Exam",
+    "href": "/ScreeningandDiagnosis/",
+    "external": false
+  },
+  {
+    "label": "Dolphin Assistive Therapy (DAT)",
+    "href": "/DolphinTherapyADangerousFadResearchersWarnMarinoandLilienfeld/",
+    "external": false
+  },
+  {
+    "label": "Early Intervention (EI)",
+    "href": "/EarlyInterventionProgram/",
+    "external": false
+  },
+  {
+    "label": "Educational Advocacy",
+    "href": "/assets/pdf/3.%20Beyond%20IEPs_Eight%20Ways%20Parents%20Can%20Help%20Advocate%20for%20Children%20with%20Autism_Autism%20Speaks.pdf",
+    "external": false
+  },
+  {
+    "label": "Empathy Quotient",
+    "href": "/assets/pdf/Autism-The%20emphathizing-systemizing%20es%20theory_SBC_ARC.pdf",
+    "external": false
+  },
+  {
+    "label": "Environmental causes",
+    "href": "/IsAutismInherited/",
+    "external": false
+  },
+  {
+    "label": "Epidemiology",
+    "href": "/Epidemiology/",
+    "external": false
+  },
+  {
+    "label": "Epilepsy",
+    "href": "/assets/pdf/7.%20DJF-EpilepsyBrochure.pdf",
+    "external": false
+  },
+  {
+    "label": "Floortime",
+    "href": "/Floortime/",
+    "external": false
+  },
+  {
+    "label": "Gastrointestinal Problems",
+    "href": "/assets/pdf/9.%20Evaluation%2C%20Diagnosis%20and%20Treatment%20of%20Gastrointestinal%20Disorders%20in%20Individuals%20with%20ASDs%20-%20A%20Consensus%20Report%20-%20Pediatrics.pdf",
+    "external": false
+  },
+  {
+    "label": "Genetics",
+    "href": "/IsAutismInherited/",
+    "external": false
+  },
+  {
+    "label": "Gluten-Free Casein-Free Diet",
+    "href": "/GlutenFreeCaseinFree/",
+    "external": false
+  },
+  {
+    "label": "History of Autism",
+    "href": "/assets/pdf/Autism%20-%20'autos'%20%20Literally%20a%20total%20focus%20on%20the%20self%20-%20Simon%20Baron-Cohen.pdf",
+    "external": false
+  },
+  {
+    "label": "Hyperbaric Oxygen Therapy",
+    "href": "/assets/pdf/Randomized%20Trial%20of%20Hyperbaric%20Oxygen%20Therapy%20For%20Children%20with%20Autism.pdf",
+    "external": false
+  },
+  {
+    "label": "Individualized Education Program (IEP)",
+    "href": "/assets/pdf/2.%20IEP_DOE.pdf",
+    "external": false
+  },
+  {
+    "label": "Independent Living",
+    "href": "/assets/pdf/3.%20Planning%20for%20the%20Future_A%20Guide%20for%20Families%20and%20Friends%20of%20People%20with%20Developmental%20Disabilities_New%20York%20State%20Developmental%20Disabilities%20Planning%20Council.pdf",
+    "external": false
+  },
+  {
+    "label": "IQ",
+    "href": "/AntipsychoticDoesNotHarmandMayImproveCognitiveSkillsinChildrenwithAutismNIMH/",
+    "external": false
+  },
+  {
+    "label": "Joint Attention",
+    "href": "/Signs_and_Symptoms_of_Autism_Interactive_Autism_Network/",
+    "external": false
+  },
+  {
+    "label": "Language",
+    "href": "/communication_and_Language_Issues/",
+    "external": false
+  },
+  {
+    "label": "Managing Autism",
+    "href": "/assets/pdf/1.%20100_Day_Kit_Version_2_0_Autismspeaks.pdf",
+    "external": false
+  },
+  {
+    "label": "Medications",
+    "href": "/Medications/",
+    "external": false
+  },
+  {
+    "label": "Mental Retardation",
+    "href": "/MentalRetardation/",
+    "external": false
+  },
+  {
+    "label": "Mirror Neuron System",
+    "href": "/assets/pdf/Mirrorneurons.pdf",
+    "external": false
+  },
+  {
+    "label": "Non-verbal behaviors",
+    "href": "/Nonverbalbehaviors/",
+    "external": false
+  },
+  {
+    "label": "PDD_NOS",
+    "href": "/PDD_NOS/",
+    "external": false
+  },
+  {
+    "label": "Parenting",
+    "href": "/assets/pdf/2.%20Parent%20Training%20A%20review%20of%20methods.pdf",
+    "external": false
+  },
+  {
+    "label": "Prevalence",
+    "href": "/How_many/",
+    "external": false
+  },
+  {
+    "label": "Quackery",
+    "href": "/Quackery/",
+    "external": false
+  },
+  {
+    "label": "Refrigerator Mother",
+    "href": "/Refrigeratormother/",
+    "external": false
+  },
+  {
+    "label": "Repetitive Behaviors",
+    "href": "/Stimming/",
+    "external": false
+  },
+  {
+    "label": "Resperidone",
+    "href": "/AntipsychoticDoesNotHarmandMayImproveCognitiveSkillsinChildrenwithAutismNIMH/",
+    "external": false
+  },
+  {
+    "label": "Rett Syndrome",
+    "href": "/RettSyndrome/",
+    "external": false
+  },
+  {
+    "label": "Screening",
+    "href": "/ScreeningandDiagnosis/",
+    "external": false
+  },
+  {
+    "label": "Sex Differences",
+    "href": "/assets/pdf/SimonBaronCohen_The%20extreme-male-brain%20theory%20of%20autism.pdf",
+    "external": false
+  },
+  {
+    "label": "Sexuality",
+    "href": "/Sexuality/",
+    "external": false
+  },
+  {
+    "label": "Signs and Symptoms",
+    "href": "/Signs_and_Symptoms_of_Autism_Interactive_Autism_Network/",
+    "external": false
+  },
+  {
+    "label": "Simon Baron-Cohen",
+    "href": "/WhoisSimonBaronCohen/",
+    "external": false
+  },
+  {
+    "label": "Sleep Problems",
+    "href": "http://card-usf.fmhi.usf.edu/conf_files_07/Sun_BO3_Track4-Promoting_Sleep_%28Malow%29.pdf",
+    "external": true
+  },
+  {
+    "label": "Social Development and Interaction",
+    "href": "/Symptoms_of_Autism/",
+    "external": false
+  },
+  {
+    "label": "Special Education",
+    "href": "/assets/pdf/2.%20A%20Parents%20Guide%20to%20Special%20Education%20Services%20for%20School-Age%20Children.pdf",
+    "external": false
+  },
+  {
+    "label": "Support Groups",
+    "href": "http://blhcpediatrics.org/node/62",
+    "external": true
+  },
+  {
+    "label": "TEACCH",
+    "href": "/teacch/",
+    "external": false
+  },
+  {
+    "label": "Theory of Mind",
+    "href": "/assets/pdf/3.%20Does%20the%20autistic%20child%20have%20a%20theory%20of%20mind_SBC.pdf",
+    "external": false
+  },
+  {
+    "label": "Transition Planning",
+    "href": "http://www.autismspeaks.org/docs/family_services_docs/transition.pdf",
+    "external": true
+  },
+  {
+    "label": "Vaccines",
+    "href": "/assets/pdf/Factsforparentsaboutautismandvaccinesafety_AAP.pdf",
+    "external": false
+  }
+]

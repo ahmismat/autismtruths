@@ -600,34 +600,6 @@ mark.at-hl-active {
   animation: at-puzzle-pop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes at-ripple-expand {
-  0% {
-    width: 40px;
-    height: 40px;
-    opacity: 0.72;
-    border-width: 4px;
-  }
-  100% {
-    width: 260vmax;
-    height: 260vmax;
-    opacity: 0;
-    border-width: 1px;
-  }
-}
-
-.at-page-ripple {
-  position: fixed;
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  border-style: solid;
-  animation: at-ripple-expand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.at-page-ripple-delay {
-  animation-delay: 0.11s;
-  background-color: transparent !important;
-}
-
 @media (max-width: 767px) {
   .at-content table,
   .at-content tbody,

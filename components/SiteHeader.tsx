@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PRIMARY_NAV } from "@/lib/navigation";
 import AutismTruthsLogo from "./AutismTruthsLogo";
-import ThreeCircleMedallion from "./ThreeCircleMedallion";
 
 interface SearchDoc {
   slug: string;
@@ -269,21 +268,15 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Centered NYT-Style Masthead with Signature 3-Circle Children Medallion */}
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
-        <div className="hidden sm:flex justify-start">
-          <ThreeCircleMedallion />
-        </div>
-        <div className="flex justify-center">
-          <Link
-            href="/"
-            onClick={handleLogoClick}
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C8F] rounded transition-transform duration-200 active:scale-[0.97]"
-          >
-            <AutismTruthsLogo />
-          </Link>
-        </div>
-        <div className="hidden sm:block" aria-hidden="true" />
+      {/* Centered NYT-Style Masthead */}
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-center">
+        <Link
+          href="/"
+          onClick={handleLogoClick}
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C8F] rounded transition-transform duration-200 active:scale-[0.97]"
+        >
+          <AutismTruthsLogo />
+        </Link>
       </div>
 
       {/* Desktop Double-Rule Editorial Navigation Bar */}

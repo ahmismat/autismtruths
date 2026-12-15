@@ -7,6 +7,7 @@ import ContactForm from "@/components/ContactForm";
 import ArticleComments from "@/components/ArticleComments";
 import YouTubeSection from "@/components/YouTubeSection";
 import ArticleHighlighter from "@/components/ArticleHighlighter";
+import ThreeCircleMedallion from "@/components/ThreeCircleMedallion";
 import {
   getAllPageIndex,
   getPageBySlug,
@@ -50,23 +51,29 @@ export default async function SubPage({
 
   return (
     <div className="w-full bg-white">
-      {/* Crisp NYT-Style Section Header */}
+      {/* Crisp NYT-Style Section Header with Signature 3-Circle Children Medallion */}
       <div className="w-full border-b border-[#E2E2E2] bg-[#FAF9F5]">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] uppercase tracking-[0.12em] text-[#666666] mb-1.5">
-            <div>
-              <Link href="/" className="hover:text-[#0A6C8F]">
-                Autism Truths
-              </Link>{" "}
-              / {page.section}
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between gap-6">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-3 text-[12px] uppercase tracking-[0.12em] text-[#666666] mb-1.5">
+              <div>
+                <Link href="/" className="hover:text-[#0A6C8F]">
+                  Autism Truths
+                </Link>{" "}
+                / {page.section}
+              </div>
+              {!isContact && page.readMinutes && page.wordCount && page.wordCount > 120 && (
+                <>
+                  <span aria-hidden="true">&bull;</span>
+                  <span>{page.readMinutes} min read</span>
+                </>
+              )}
             </div>
-            {!isContact && page.readMinutes && page.wordCount && page.wordCount > 120 && (
-              <span>{page.readMinutes} min read</span>
-            )}
+            <h1 className="font-serif text-[30px] sm:text-[36px] font-semibold text-[#121212] leading-tight m-0">
+              {page.section}
+            </h1>
           </div>
-          <h1 className="font-serif text-[30px] sm:text-[36px] font-semibold text-[#121212] leading-tight m-0">
-            {page.section}
-          </h1>
+          <ThreeCircleMedallion />
         </div>
       </div>
 

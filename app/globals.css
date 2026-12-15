@@ -555,6 +555,38 @@ mark.at-hl-active {
   color: #ffffff;
 }
 
+@keyframes at-refresh-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes at-page-rise {
+  0% {
+    opacity: 0.45;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.at-refresh-bar {
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  animation: at-refresh-sweep 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.at-page-refresh {
+  animation: at-page-rise 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @media (max-width: 767px) {
   .at-content table,
   .at-content tbody,

@@ -51,7 +51,25 @@ export default function SiteHeader() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const searchBoxRef = useRef<HTMLDivElement>(null);
+
+  function handleLogoClick(e: React.MouseEvent) {
+    e.preventDefault();
+    setRefreshing(true);
+    setShowSuggestions(false);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    const main = document.getElementById("main-content");
+    if (main) {
+      main.classList.remove("at-page-refresh");
+      void main.offsetWidth;
+      main.classList.add("at-page-refresh");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    router.push("/");
+    window.setTimeout(() => setRefreshing(false), 550);
+  }
 
   // Lazy-load search index on first focus so live Ctrl+F-style recommendations are instant
   function ensureSearchIndex() {
@@ -104,14 +122,15 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="w-full bg-white">
-      {/* Slim 3px 5-color puzzle accent line */}
-      <div className="h-[3px] w-full flex">
+    <header className="w-full bg-white relative">
+      {/* Slim 3px 5-color puzzle accent line + refresh shimmer bar */}
+      <div className="h-[3px] w-full flex relative overflow-hidden">
         <div className="flex-1 bg-[#DF772E]" />
         <div className="flex-1 bg-[#0A6C8F]" />
         <div className="flex-1 bg-[#0E7C7B]" />
         <div className="flex-1 bg-[#1F6B24]" />
         <div className="flex-1 bg-[#A6006D]" />
+        {refreshing && <div className="at-refresh-bar" aria-hidden="true" />}
       </div>
 
       {/* Top Editorial Utility Row */}
@@ -231,7 +250,8 @@ export default function SiteHeader() {
         <div className="flex justify-center">
           <Link
             href="/"
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C8F] rounded"
+            onClick={handleLogoClick}
+            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C8F] rounded transition-transform duration-200 active:scale-[0.97]"
           >
             <AutismTruthsLogo />
           </Link>

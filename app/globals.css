@@ -555,36 +555,49 @@ mark.at-hl-active {
   color: #ffffff;
 }
 
-@keyframes at-refresh-sweep {
+@keyframes at-puzzle-sweep {
   0% {
-    transform: translateX(-100%);
+    transform: translate3d(-105%, 0, 0);
+  }
+  42% {
+    transform: translate3d(0%, 0, 0);
+  }
+  58% {
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(200%);
+    transform: translate3d(105%, 0, 0);
   }
 }
 
-@keyframes at-page-rise {
+@keyframes at-puzzle-pop {
   0% {
-    opacity: 0.45;
-    transform: translateY(8px);
+    opacity: 0;
+    transform: scale(0.65) rotate(-18deg);
   }
-  100% {
+  45% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.06) rotate(4deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18) rotate(12deg);
   }
 }
 
-.at-refresh-bar {
-  position: absolute;
-  inset: 0;
-  width: 55%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
-  animation: at-refresh-sweep 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.at-puzzle-band {
+  will-change: transform;
+  transform: translate3d(-105%, 0, 0);
+  animation: at-puzzle-sweep 0.62s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
-.at-page-refresh {
-  animation: at-page-rise 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+.at-puzzle-emblem {
+  will-change: transform, opacity;
+  animation: at-puzzle-pop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes at-ripple-expand {

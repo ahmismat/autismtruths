@@ -41,14 +41,22 @@ function buildTilePath(
 }
 
 const S = 56;
-const COLORS = {
-  blue: "#2C94D6",
-  yellow: "#F6CA44",
-  orange: "#F28E36",
-  green: "#42B46A",
-  coral: "#EB5D4F",
-  teal: "#3DB4BF",
-  cream: "#F4F6F8",
+
+// Harmonized 100% with the Autism Truths site theme palette
+// (Understanding Blue, About Terracotta, Treatments Teal, Education Green, Family Berry, Logo Crimson, Warm Ivory)
+const THEME = {
+  blue: "#0A6C8F",
+  blueSoft: "#4EA1C1",
+  orange: "#DF772E",
+  orangeSoft: "#F0A062",
+  teal: "#0E7C7B",
+  tealSoft: "#4EAEAD",
+  green: "#2E7D32",
+  greenSoft: "#63A967",
+  berry: "#A6006D",
+  berrySoft: "#C8559D",
+  crimson: "#DE1616",
+  ivory: "#F4F2EC",
 };
 
 interface GridTile {
@@ -57,42 +65,50 @@ interface GridTile {
   fill: string;
 }
 
+// Fuller 6-column left interlocking wing in the exact unified site palette
 const LEFT_TILES: GridTile[] = [
-  { col: 0, row: 0, fill: COLORS.yellow },
-  { col: 1, row: 0, fill: COLORS.cream },
-  { col: 2, row: 0, fill: COLORS.blue },
-  { col: 3, row: 0, fill: COLORS.teal },
-  { col: 4, row: 0, fill: COLORS.orange },
+  { col: 0, row: 0, fill: THEME.orange },
+  { col: 1, row: 0, fill: THEME.ivory },
+  { col: 2, row: 0, fill: THEME.blue },
+  { col: 3, row: 0, fill: THEME.tealSoft },
+  { col: 4, row: 0, fill: THEME.orangeSoft },
+  { col: 5, row: 0, fill: THEME.blueSoft },
 
-  { col: 0, row: 1, fill: COLORS.blue },
-  { col: 1, row: 1, fill: COLORS.coral },
-  { col: 2, row: 1, fill: COLORS.green },
-  { col: 3, row: 1, fill: COLORS.yellow },
+  { col: 0, row: 1, fill: THEME.blue },
+  { col: 1, row: 1, fill: THEME.berrySoft },
+  { col: 2, row: 1, fill: THEME.greenSoft },
+  { col: 3, row: 1, fill: THEME.orange },
+  { col: 4, row: 1, fill: THEME.teal },
 
-  { col: 0, row: 2, fill: COLORS.coral },
-  { col: 1, row: 2, fill: COLORS.teal },
-  { col: 2, row: 2, fill: COLORS.orange },
-  { col: 3, row: 2, fill: COLORS.blue },
-  { col: 4, row: 2, fill: COLORS.green },
+  { col: 0, row: 2, fill: THEME.teal },
+  { col: 1, row: 2, fill: THEME.blueSoft },
+  { col: 2, row: 2, fill: THEME.orangeSoft },
+  { col: 3, row: 2, fill: THEME.blue },
+  { col: 4, row: 2, fill: THEME.green },
+  { col: 5, row: 2, fill: THEME.ivory },
 ];
 
+// Fuller 6-column right interlocking wing (harmonized mirror)
 const RIGHT_TILES: GridTile[] = [
-  { col: 0, row: 0, fill: COLORS.coral },
-  { col: 1, row: 0, fill: COLORS.blue },
-  { col: 2, row: 0, fill: COLORS.green },
-  { col: 3, row: 0, fill: COLORS.yellow },
-  { col: 4, row: 0, fill: COLORS.orange },
+  { col: 0, row: 0, fill: THEME.tealSoft },
+  { col: 1, row: 0, fill: THEME.orangeSoft },
+  { col: 2, row: 0, fill: THEME.blue },
+  { col: 3, row: 0, fill: THEME.greenSoft },
+  { col: 4, row: 0, fill: THEME.ivory },
+  { col: 5, row: 0, fill: THEME.orange },
 
-  { col: 1, row: 1, fill: COLORS.teal },
-  { col: 2, row: 1, fill: COLORS.coral },
-  { col: 3, row: 1, fill: COLORS.cream },
-  { col: 4, row: 1, fill: COLORS.blue },
+  { col: 1, row: 1, fill: THEME.blueSoft },
+  { col: 2, row: 1, fill: THEME.teal },
+  { col: 3, row: 1, fill: THEME.berrySoft },
+  { col: 4, row: 1, fill: THEME.orange },
+  { col: 5, row: 1, fill: THEME.blue },
 
-  { col: 0, row: 2, fill: COLORS.yellow },
-  { col: 1, row: 2, fill: COLORS.orange },
-  { col: 2, row: 2, fill: COLORS.blue },
-  { col: 3, row: 2, fill: COLORS.green },
-  { col: 4, row: 2, fill: COLORS.coral },
+  { col: 0, row: 2, fill: THEME.ivory },
+  { col: 1, row: 2, fill: THEME.green },
+  { col: 2, row: 2, fill: THEME.orangeSoft },
+  { col: 3, row: 2, fill: THEME.blue },
+  { col: 4, row: 2, fill: THEME.tealSoft },
+  { col: 5, row: 2, fill: THEME.berry },
 ];
 
 function getEdgeSign(col: number, row: number, side: "top" | "right" | "bottom" | "left") {
@@ -104,7 +120,7 @@ function getEdgeSign(col: number, row: number, side: "top" | "right" | "bottom" 
 }
 
 export default function MastheadPuzzleArt() {
-  const rightOffsetX = 1440 - 5 * S;
+  const rightOffsetX = 1440 - 6 * S;
 
   return (
     <svg
@@ -114,14 +130,13 @@ export default function MastheadPuzzleArt() {
       className="absolute inset-0 w-full h-full pointer-events-none select-none"
     >
       <defs>
-        {/* Subtle 2.5D tactile shadow keeping crisp 2D vector sharpness */}
         <filter id="at-tile-25d" x="-15%" y="-15%" width="130%" height="135%">
           <feDropShadow dx="0" dy="2.2" stdDeviation="2.2" floodColor="#121212" floodOpacity="0.14" />
         </filter>
         <linearGradient id="at-tile-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.24" />
           <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.09" />
         </linearGradient>
       </defs>
 
@@ -148,17 +163,21 @@ export default function MastheadPuzzleArt() {
         })}
 
         {/* Detached playful 2.5D pieces drifting inward on the left */}
-        <g transform="translate(318 22) rotate(14)">
-          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={COLORS.blue} stroke="#FFFFFF" strokeWidth="1.5" />
+        <g transform="translate(362 16) rotate(14)">
+          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={THEME.blue} stroke="#FFFFFF" strokeWidth="1.5" />
           <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(274 72) rotate(-11)">
-          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={COLORS.orange} stroke="#FFFFFF" strokeWidth="1.5" />
+        <g transform="translate(314 66) rotate(-11)">
+          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={THEME.orange} stroke="#FFFFFF" strokeWidth="1.5" />
           <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(348 104) rotate(8)">
-          <path d={buildTilePath(0, 0, 40, 1, 1, -1, -1)} fill={COLORS.teal} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 40, 1, 1, -1, -1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(396 76) rotate(9)">
+          <path d={buildTilePath(0, 0, 38, 1, 1, -1, -1)} fill={THEME.tealSoft} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 38, 1, 1, -1, -1)} fill="url(#at-tile-sheen)" />
+        </g>
+        <g transform="translate(368 116) rotate(-8)">
+          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill={THEME.berrySoft} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
         </g>
       </g>
 
@@ -167,7 +186,7 @@ export default function MastheadPuzzleArt() {
         {RIGHT_TILES.map((t) => {
           const x = rightOffsetX + t.col * S;
           const y = t.row * S;
-          const isOuterRight = t.col === 4;
+          const isOuterRight = t.col === 5;
           const d = buildTilePath(
             x,
             y,
@@ -186,17 +205,21 @@ export default function MastheadPuzzleArt() {
         })}
 
         {/* Detached playful 2.5D pieces drifting inward on the right */}
-        <g transform="translate(1072 24) rotate(-15)">
-          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={COLORS.blue} stroke="#FFFFFF" strokeWidth="1.5" />
+        <g transform="translate(1030 18) rotate(-14)">
+          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={THEME.blue} stroke="#FFFFFF" strokeWidth="1.5" />
           <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(1118 68) rotate(12)">
-          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={COLORS.green} stroke="#FFFFFF" strokeWidth="1.5" />
+        <g transform="translate(1078 66) rotate(12)">
+          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={THEME.greenSoft} stroke="#FFFFFF" strokeWidth="1.5" />
           <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(1056 106) rotate(-9)">
-          <path d={buildTilePath(0, 0, 40, -1, -1, 1, 1)} fill={COLORS.coral} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 40, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(1002 74) rotate(-9)">
+          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill={THEME.orangeSoft} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
+        </g>
+        <g transform="translate(1036 116) rotate(8)">
+          <path d={buildTilePath(0, 0, 38, 1, -1, -1, 1)} fill={THEME.crimson} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 38, 1, -1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
       </g>
     </svg>

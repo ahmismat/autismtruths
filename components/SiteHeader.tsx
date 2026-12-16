@@ -279,7 +279,7 @@ export default function SiteHeader() {
               "radial-gradient(ellipse 78% 92% at 50% 50%, rgba(255, 255, 255, 0.96) 55%, rgba(255, 255, 255, 0.2) 100%)",
           }}
         />
-        <div className="relative z-20 max-w-[1380px] mx-auto px-4 sm:px-8 py-9 sm:py-11 flex items-center justify-center">
+        <div className="relative z-20 max-w-[1380px] mx-auto px-4 sm:px-8 py-5 sm:py-6 flex items-center justify-center">
           <Link
             href="/"
             onClick={handleLogoClick}

@@ -22,6 +22,11 @@ export default function AutismTruthsLogo({ compact = false }: AutismTruthsLogoPr
         } w-auto object-contain block mix-blend-multiply`}
       />
       <span
+        style={{
+          WebkitTextStroke: compact ? "2.4px #FFFFFF" : "4px #FFFFFF",
+          paintOrder: "stroke fill",
+          filter: "drop-shadow(0 2px 3px rgba(24, 43, 58, 0.26))",
+        }}
         className={`font-serif font-bold tracking-[-0.025em] text-[#D9433E] leading-none ${
           compact ? "text-[22px] sm:text-[24px]" : "text-[34px] sm:text-[42px]"
         }`}

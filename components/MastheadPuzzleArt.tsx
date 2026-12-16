@@ -2,78 +2,72 @@ import React from "react";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// CSS hue-rotate color filters applied directly to the EXACT AutismTruths logo emblem PNG
+// CSS hue-rotate color filters applied directly to the true-transparent AutismTruths logo emblem PNG
 const FILTERS = {
   crimson: "none",
   orange: "hue-rotate(24deg) saturate(1.25) brightness(1.06)",
-  amber: "hue-rotate(42deg) saturate(1.3) brightness(1.14)",
-  green: "hue-rotate(126deg) saturate(1.0) brightness(0.96)",
-  teal: "hue-rotate(174deg) saturate(1.08) brightness(0.96)",
+  amber: "hue-rotate(42deg) saturate(1.3) brightness(1.12)",
+  green: "hue-rotate(126deg) saturate(1.05) brightness(0.95)",
+  teal: "hue-rotate(174deg) saturate(1.1) brightness(0.96)",
   blue: "hue-rotate(202deg) saturate(1.25) brightness(0.98)",
-  sky: "hue-rotate(192deg) saturate(1.12) brightness(1.12)",
+  sky: "hue-rotate(192deg) saturate(1.15) brightness(1.1)",
 };
 
-interface LogoPiece {
-  left: string;
-  top: string;
-  rotate: number;
-  scale?: number;
+interface Tile {
+  col: number;
+  row: number;
   filter: string;
 }
 
-// Left wing: exact AutismTruths logo emblem PNG flipped horizontally (90deg) and connected in an asymmetrical mosaic
-const LEFT_PIECES: LogoPiece[] = [
+// Connected LEFT mosaic using exact logo emblem PNGs (88px tall, rotated 90deg -> 56px x 58px tight connected grid!)
+const LEFT_TILES: Tile[] = [
   // Row 0
-  { left: "0.4%", top: "-6px", rotate: 90, filter: FILTERS.orange },
-  { left: "4.0%", top: "-6px", rotate: 90, filter: FILTERS.sky },
-  { left: "7.6%", top: "-6px", rotate: 90, filter: FILTERS.blue },
-  { left: "14.8%", top: "-6px", rotate: 90, filter: FILTERS.teal },
-  { left: "18.4%", top: "-6px", rotate: 90, filter: FILTERS.amber },
+  { col: 0, row: 0, filter: FILTERS.orange },
+  { col: 1, row: 0, filter: FILTERS.sky },
+  { col: 2, row: 0, filter: FILTERS.blue },
+  // (3,0) missing cutout
+  { col: 4, row: 0, filter: FILTERS.teal },
+  { col: 5, row: 0, filter: FILTERS.amber },
 
   // Row 1
-  { left: "0.4%", top: "46px", rotate: 90, filter: FILTERS.blue },
-  { left: "4.0%", top: "46px", rotate: 90, filter: FILTERS.green },
-  { left: "7.6%", top: "46px", rotate: 90, filter: FILTERS.crimson },
-  { left: "11.2%", top: "46px", rotate: 90, filter: FILTERS.orange },
-  { left: "14.8%", top: "46px", rotate: 90, filter: FILTERS.sky },
+  { col: 0, row: 1, filter: FILTERS.blue },
+  { col: 1, row: 1, filter: FILTERS.green },
+  { col: 2, row: 1, filter: FILTERS.crimson },
+  { col: 3, row: 1, filter: FILTERS.orange },
+  { col: 4, row: 1, filter: FILTERS.sky },
 
   // Row 2
-  { left: "0.4%", top: "98px", rotate: 90, filter: FILTERS.teal },
-  { left: "7.6%", top: "98px", rotate: 90, filter: FILTERS.amber },
-  { left: "11.2%", top: "98px", rotate: 90, filter: FILTERS.green },
-
-  // Playful detached exact logo pieces drifting inward on the left (zero overlap)
-  { left: "23.5%", top: "8px", rotate: 106, scale: 0.9, filter: FILTERS.blue },
-  { left: "20.2%", top: "90px", rotate: 76, scale: 0.92, filter: FILTERS.orange },
-  { left: "27.8%", top: "62px", rotate: 98, scale: 0.82, filter: FILTERS.teal },
+  { col: 0, row: 2, filter: FILTERS.teal },
+  // (1,2) missing cutout
+  { col: 2, row: 2, filter: FILTERS.amber },
+  { col: 3, row: 2, filter: FILTERS.green },
 ];
 
-// Right wing: exact AutismTruths logo emblem PNG flipped the opposite way (-90deg) in an asymmetrical ascending mosaic
-const RIGHT_PIECES: LogoPiece[] = [
+// Connected RIGHT mosaic using exact logo emblem PNGs (88px tall, rotated -90deg, flush to right edge!)
+const RIGHT_TILES: Tile[] = [
   // Row 0
-  { left: "88.0%", top: "-6px", rotate: -90, filter: FILTERS.green },
-  { left: "95.2%", top: "-6px", rotate: -90, filter: FILTERS.crimson },
+  { col: 1, row: 0, filter: FILTERS.green },
+  // (2,0) missing cutout
+  { col: 0, row: 0, filter: FILTERS.crimson },
 
   // Row 1
-  { left: "80.8%", top: "46px", rotate: -90, filter: FILTERS.amber },
-  { left: "84.4%", top: "46px", rotate: -90, filter: FILTERS.teal },
-  { left: "88.0%", top: "46px", rotate: -90, filter: FILTERS.sky },
-  { left: "91.6%", top: "46px", rotate: -90, filter: FILTERS.orange },
-  { left: "95.2%", top: "46px", rotate: -90, filter: FILTERS.blue },
+  { col: 0, row: 1, filter: FILTERS.blue },
+  { col: 1, row: 1, filter: FILTERS.orange },
+  { col: 2, row: 1, filter: FILTERS.sky },
+  { col: 3, row: 1, filter: FILTERS.teal },
+  { col: 4, row: 1, filter: FILTERS.amber },
 
   // Row 2
-  { left: "77.2%", top: "98px", rotate: -90, filter: FILTERS.blue },
-  { left: "80.8%", top: "98px", rotate: -90, filter: FILTERS.green },
-  { left: "88.0%", top: "98px", rotate: -90, filter: FILTERS.crimson },
-  { left: "91.6%", top: "98px", rotate: -90, filter: FILTERS.teal },
-  { left: "95.2%", top: "98px", rotate: -90, filter: FILTERS.amber },
-
-  // Playful detached exact logo pieces drifting inward on the right (zero overlap)
-  { left: "81.2%", top: "4px", rotate: -104, scale: 0.9, filter: FILTERS.sky },
-  { left: "73.8%", top: "14px", rotate: -76, scale: 0.88, filter: FILTERS.green },
-  { left: "71.4%", top: "92px", rotate: -100, scale: 0.86, filter: FILTERS.crimson },
-  { left: "68.2%", top: "48px", rotate: -82, scale: 0.8, filter: FILTERS.amber },
+  { col: 0, row: 2, filter: FILTERS.amber },
+  { col: 1, row: 2, filter: FILTERS.teal },
+  { col: 2, row: 2, filter: FILTERS.crimson },
+  // (3,2) missing cutout
+  { col: 4, row: 2, filter: FILTERS.green },
+  { col: 5, row: 2, filter: FILTERS.blue },
 ];
+
+const DX = 56; // exact tight horizontal interlocking step for 88px tall rotated logo emblem
+const DY = 56; // exact tight vertical connection step filling top-to-bottom of masthead
 
 export default function MastheadPuzzleArt() {
   const src = `${BASE_PATH}/assets/images/autismtruths-emblem-hd.png`;
@@ -83,21 +77,107 @@ export default function MastheadPuzzleArt() {
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none select-none"
     >
-      {[...LEFT_PIECES, ...RIGHT_PIECES].map((p, idx) => (
+      {/* Left wing — flush to left, top, and bottom borders */}
+      <div className="absolute left-0 top-0 bottom-0">
+        {LEFT_TILES.map((t) => (
+          <img
+            key={`L-${t.col}-${t.row}`}
+            src={src}
+            alt=""
+            loading="eager"
+            style={{
+              left: `${-10 + t.col * DX}px`,
+              top: `${-14 + t.row * DY}px`,
+              transform: "rotate(90deg)",
+              filter: t.filter,
+            }}
+            className="absolute h-[88px] w-auto object-contain"
+          />
+        ))}
+
+        {/* Cleanly separated loose pieces drifting inward on the left */}
         <img
-          key={idx}
           src={src}
           alt=""
           loading="eager"
           style={{
-            left: p.left,
-            top: p.top,
-            transform: `rotate(${p.rotate}deg) scale(${p.scale ?? 1})`,
-            filter: p.filter,
+            left: "346px",
+            top: "4px",
+            transform: "rotate(106deg) scale(0.9)",
+            filter: FILTERS.blue,
           }}
-          className="absolute h-[66px] w-auto object-contain mix-blend-multiply"
+          className="absolute h-[88px] w-auto object-contain"
         />
-      ))}
+        <img
+          src={src}
+          alt=""
+          loading="eager"
+          style={{
+            left: "294px",
+            top: "88px",
+            transform: "rotate(74deg) scale(0.88)",
+            filter: FILTERS.orange,
+          }}
+          className="absolute h-[88px] w-auto object-contain"
+        />
+      </div>
+
+      {/* Right wing — flush to right, top, and bottom borders */}
+      <div className="absolute right-0 top-0 bottom-0">
+        {RIGHT_TILES.map((t) => (
+          <img
+            key={`R-${t.col}-${t.row}`}
+            src={src}
+            alt=""
+            loading="eager"
+            style={{
+              right: `${-10 + t.col * DX}px`,
+              top: `${-14 + t.row * DY}px`,
+              transform: "rotate(-90deg)",
+              filter: t.filter,
+            }}
+            className="absolute h-[88px] w-auto object-contain"
+          />
+        ))}
+
+        {/* Cleanly separated loose pieces drifting inward on the right */}
+        <img
+          src={src}
+          alt=""
+          loading="eager"
+          style={{
+            right: "184px",
+            top: "-2px",
+            transform: "rotate(-106deg) scale(0.9)",
+            filter: FILTERS.sky,
+          }}
+          className="absolute h-[88px] w-auto object-contain"
+        />
+        <img
+          src={src}
+          alt=""
+          loading="eager"
+          style={{
+            right: "312px",
+            top: "12px",
+            transform: "rotate(-74deg) scale(0.88)",
+            filter: FILTERS.green,
+          }}
+          className="absolute h-[88px] w-auto object-contain"
+        />
+        <img
+          src={src}
+          alt=""
+          loading="eager"
+          style={{
+            right: "360px",
+            top: "84px",
+            transform: "rotate(-100deg) scale(0.85)",
+            filter: FILTERS.crimson,
+          }}
+          className="absolute h-[88px] w-auto object-contain"
+        />
+      </div>
     </div>
   );
 }

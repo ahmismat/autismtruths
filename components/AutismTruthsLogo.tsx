@@ -19,7 +19,7 @@ export default function AutismTruthsLogo({ compact = false }: AutismTruthsLogoPr
         aria-hidden="true"
         className={`${
           compact ? "h-[42px] sm:h-[46px]" : "h-[68px] sm:h-[78px]"
-        } w-auto object-contain block mix-blend-multiply`}
+        } w-auto object-contain block`}
       />
       <span
         style={{

@@ -189,7 +189,7 @@ h4 {
   line-height: 1.88 !important;
   color: var(--at-ink-secondary);
   margin: 0 0 18px 0 !important;
-  max-width: 68ch;
+  max-width: 78ch;
   text-align: left !important;
 }
 
@@ -638,6 +638,68 @@ h4 {
 
 .at-content .at-block {
   margin-bottom: 16px;
+}
+
+/* Compact collapsible References & Citations drawer so main content stays dominant */
+.at-content details.at-refs-collapse {
+  margin: 26px 0 18px 0;
+  border: 1px solid #e2e0d8;
+  background-color: #faf9f5;
+  border-radius: 2px;
+}
+
+.at-content summary.at-refs-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-family: var(--font-fraunces), Georgia, serif !important;
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  color: #2b2b2b;
+  transition: background-color 0.15s ease;
+}
+
+.at-content summary.at-refs-summary::-webkit-details-marker {
+  display: none;
+}
+
+.at-content summary.at-refs-summary:hover {
+  background-color: #f3f1ea;
+}
+
+.at-content summary.at-refs-summary::after {
+  content: "Show +";
+  font-family: var(--font-source-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--at-teal);
+}
+
+.at-content details.at-refs-collapse[open] summary.at-refs-summary::after {
+  content: "Hide −";
+  color: var(--at-terracotta);
+}
+
+.at-content .at-refs-body {
+  padding: 14px 18px 16px 18px;
+  border-top: 1px solid #e6e4dc;
+  background-color: #ffffff;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: #4a4a4a;
+}
+
+.at-content .at-refs-body p,
+.at-content .at-refs-body li {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  margin-bottom: 8px !important;
+  max-width: 100%;
 }
 
 mark.at-hl {

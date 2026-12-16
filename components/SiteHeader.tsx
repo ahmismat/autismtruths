@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PRIMARY_NAV } from "@/lib/navigation";
 import AutismTruthsLogo, { PERSONIFIED_PUZZLE_PATH } from "./AutismTruthsLogo";
+import MastheadPuzzleArt from "./MastheadPuzzleArt";
 
 interface SearchDoc {
   slug: string;
@@ -265,23 +266,16 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Centered Masthead — Full-Bleed Vibrant Colorful Puzzle Backdrop on Pure White */}
-      <div
-        className="relative overflow-hidden bg-white"
-        style={{
-          backgroundImage: `url('${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/masthead-puzzle-bg.jpg')`,
-          backgroundSize: "100% auto",
-          backgroundPosition: "center center",
-          backgroundRepeat: "no-repeat",
-        }}
-      >
-        {/* Soft vertical white fade top & bottom so puzzle pieces blend seamlessly with zero hard cutoffs */}
+      {/* Centered Masthead — Crisp 2D Vector Interlocking Puzzle Wings on Pure White */}
+      <div className="relative overflow-hidden bg-white">
+        <MastheadPuzzleArt />
+        {/* Soft vertical white fade top & bottom so puzzle pieces blend seamlessly into utility bar & nav */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0) 80%, #ffffff 100%)",
+              "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 18%, rgba(255,255,255,0) 82%, #ffffff 100%)",
           }}
         />
         {/* Soft white center shield on mobile so logo stays crisp over the puzzle pieces */}
@@ -304,10 +298,10 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Desktop Double-Rule Editorial Navigation Bar */}
+      {/* Desktop Symmetrical Single-Rule Editorial Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="hidden lg:block w-full border-t border-[#121212] border-b-[3px] border-double border-b-[#121212] bg-white"
+        className="hidden lg:block w-full border-t border-b border-[#121212] bg-white"
       >
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
           <ul className="flex items-center justify-center gap-8 list-none m-0 p-0">

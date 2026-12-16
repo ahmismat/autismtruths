@@ -22,6 +22,9 @@ let brokenPdfs = [];
 let jumpToSectionPages = [];
 let emptyBlocks = [];
 let legacyHeadings = [];
+let unlinkedUrls = [];
+let staleNotes = [];
+let collapsedRefCount = 0;
 
 for (const file of htmlFiles) {
   const rel = path.relative(outDir, file).replace(/\\/g, "/");
@@ -36,6 +39,25 @@ for (const file of htmlFiles) {
   }
   if (/<h[56]\b/i.test(html)) {
     legacyHeadings.push(rel);
+  }
+  if (/still under construction|Last Updated\s*:\s*October\s*30,\s*2008/i.test(html)) {
+    staleNotes.push(rel);
+  }
+  collapsedRefCount += (html.match(/class="at-refs-collapse"/gi) || []).length;
+
+  // Check for any unlinked plain-text URLs inside .at-content
+  const contentMatch = html.match(/<div class="at-content">([\s\S]*?)<\/article>/i);
+  if (contentMatch) {
+    const tokens = contentMatch[1].match(/(<[^>]+>|[^<]+)/g) || [];
+    let inA = 0;
+    for (const tok of tokens) {
+      if (tok.startsWith("<")) {
+        if (/^<a\b/i.test(tok)) inA++;
+        else if (/^<\/a>/i.test(tok)) inA = Math.max(0, inA - 1);
+      } else if (inA === 0 && /\b(?:https?:\/\/|www\.)[^\s<>"'()]{4,}/i.test(tok)) {
+        unlinkedUrls.push({ page: rel, sample: tok.trim().slice(0, 80) });
+      }
+    }
   }
 
   // Check all images
@@ -78,3 +100,6 @@ console.log("Broken local PDFs:", brokenPdfs.length, brokenPdfs.slice(0, 5));
 console.log("Jump to section occurrences:", jumpToSectionPages.length, jumpToSectionPages.slice(0, 5));
 console.log("Empty at-block divs:", emptyBlocks.length);
 console.log("Legacy h5/h6 headings:", legacyHeadings.length);
+console.log("Unlinked plain-text URLs:", unlinkedUrls.length, unlinkedUrls.slice(0, 5));
+console.log("Stale update/construction notes:", staleNotes.length, staleNotes);
+console.log("Collapsed References drawers:", collapsedRefCount);

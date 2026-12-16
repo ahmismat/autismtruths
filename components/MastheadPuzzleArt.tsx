@@ -19,14 +19,14 @@ interface Tile {
   filter: string;
 }
 
+// Symmetrical, fuller, zero-overlap 6-column LEFT wing
 const LEFT_TILES: Tile[] = [
   // Row 0
   { col: 0, row: 0, filter: FILTERS.orange },
   { col: 1, row: 0, filter: FILTERS.sky },
   { col: 2, row: 0, filter: FILTERS.blue },
-  // (3,0) missing cutout
-  { col: 4, row: 0, filter: FILTERS.teal },
-  { col: 5, row: 0, filter: FILTERS.amber },
+  { col: 3, row: 0, filter: FILTERS.teal },
+  { col: 4, row: 0, filter: FILTERS.amber },
 
   // Row 1
   { col: 0, row: 1, filter: FILTERS.blue },
@@ -34,37 +34,43 @@ const LEFT_TILES: Tile[] = [
   { col: 2, row: 1, filter: FILTERS.crimson },
   { col: 3, row: 1, filter: FILTERS.orange },
   { col: 4, row: 1, filter: FILTERS.sky },
+  { col: 5, row: 1, filter: FILTERS.teal },
 
   // Row 2
   { col: 0, row: 2, filter: FILTERS.teal },
-  // (1,2) missing cutout
-  { col: 2, row: 2, filter: FILTERS.amber },
-  { col: 3, row: 2, filter: FILTERS.green },
+  { col: 1, row: 2, filter: FILTERS.amber },
+  { col: 2, row: 2, filter: FILTERS.green },
+  { col: 3, row: 2, filter: FILTERS.blue },
+  { col: 4, row: 2, filter: FILTERS.crimson },
 ];
 
+// Symmetrical, fuller, zero-overlap 6-column RIGHT wing (exact structural mirror of Left)
 const RIGHT_TILES: Tile[] = [
   // Row 0
   { col: 0, row: 0, filter: FILTERS.crimson },
   { col: 1, row: 0, filter: FILTERS.green },
+  { col: 2, row: 0, filter: FILTERS.sky },
+  { col: 3, row: 0, filter: FILTERS.amber },
+  { col: 4, row: 0, filter: FILTERS.blue },
 
   // Row 1
   { col: 0, row: 1, filter: FILTERS.blue },
   { col: 1, row: 1, filter: FILTERS.orange },
-  { col: 2, row: 1, filter: FILTERS.sky },
-  { col: 3, row: 1, filter: FILTERS.teal },
-  { col: 4, row: 1, filter: FILTERS.amber },
+  { col: 2, row: 1, filter: FILTERS.teal },
+  { col: 3, row: 1, filter: FILTERS.green },
+  { col: 4, row: 1, filter: FILTERS.crimson },
+  { col: 5, row: 1, filter: FILTERS.orange },
 
   // Row 2
   { col: 0, row: 2, filter: FILTERS.amber },
   { col: 1, row: 2, filter: FILTERS.teal },
-  { col: 2, row: 2, filter: FILTERS.crimson },
-  // (3,2) missing cutout
+  { col: 2, row: 2, filter: FILTERS.blue },
+  { col: 3, row: 2, filter: FILTERS.sky },
   { col: 4, row: 2, filter: FILTERS.green },
-  { col: 5, row: 2, filter: FILTERS.blue },
 ];
 
-const DX = 56;
-const DY = 56;
+const DX = 60; // exact clean horizontal step with zero overlap for 88px rotated logo emblem
+const DY = 62; // exact clean vertical step with zero overlap
 
 export default function MastheadPuzzleArt() {
   const src = `${BASE_PATH}/assets/images/autismtruths-emblem-hd.png`;
@@ -74,7 +80,7 @@ export default function MastheadPuzzleArt() {
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none select-none"
     >
-      {/* Left wing — flush to left, top, and bottom borders */}
+      {/* Left wing — symmetrical, fuller, zero overlap */}
       {LEFT_TILES.map((t) => (
         <img
           key={`L-${t.col}-${t.row}`}
@@ -82,8 +88,8 @@ export default function MastheadPuzzleArt() {
           alt=""
           loading="eager"
           style={{
-            left: `${-6 + t.col * DX}px`,
-            top: `${-12 + t.row * DY}px`,
+            left: `${-4 + t.col * DX}px`,
+            top: `${-14 + t.row * DY}px`,
             transform: "rotate(90deg)",
             filter: t.filter,
           }}
@@ -91,15 +97,15 @@ export default function MastheadPuzzleArt() {
         />
       ))}
 
-      {/* Cleanly separated loose pieces drifting inward on the left */}
+      {/* Symmetrical loose pieces drifting cleanly inward on the left */}
       <img
         src={src}
         alt=""
         loading="eager"
         style={{
-          left: "354px",
+          left: "372px",
           top: "4px",
-          transform: "rotate(106deg) scale(0.9)",
+          transform: "rotate(104deg) scale(0.9)",
           filter: FILTERS.blue,
         }}
         className="absolute w-[68px] h-[88px] max-w-none object-contain"
@@ -109,15 +115,15 @@ export default function MastheadPuzzleArt() {
         alt=""
         loading="eager"
         style={{
-          left: "298px",
-          top: "86px",
-          transform: "rotate(74deg) scale(0.88)",
+          left: "372px",
+          top: "94px",
+          transform: "rotate(76deg) scale(0.9)",
           filter: FILTERS.orange,
         }}
         className="absolute w-[68px] h-[88px] max-w-none object-contain"
       />
 
-      {/* Right wing — flush to right, top, and bottom borders */}
+      {/* Right wing — symmetrical, fuller, zero overlap */}
       {RIGHT_TILES.map((t) => (
         <img
           key={`R-${t.col}-${t.row}`}
@@ -125,8 +131,8 @@ export default function MastheadPuzzleArt() {
           alt=""
           loading="eager"
           style={{
-            right: `${-6 + t.col * DX}px`,
-            top: `${-12 + t.row * DY}px`,
+            right: `${-4 + t.col * DX}px`,
+            top: `${-14 + t.row * DY}px`,
             transform: "rotate(-90deg)",
             filter: t.filter,
           }}
@@ -134,27 +140,15 @@ export default function MastheadPuzzleArt() {
         />
       ))}
 
-      {/* Cleanly separated loose pieces drifting inward on the right */}
+      {/* Symmetrical loose pieces drifting cleanly inward on the right */}
       <img
         src={src}
         alt=""
         loading="eager"
         style={{
-          right: "184px",
-          top: "-2px",
-          transform: "rotate(-106deg) scale(0.9)",
-          filter: FILTERS.sky,
-        }}
-        className="absolute w-[68px] h-[88px] max-w-none object-contain"
-      />
-      <img
-        src={src}
-        alt=""
-        loading="eager"
-        style={{
-          right: "312px",
-          top: "12px",
-          transform: "rotate(-74deg) scale(0.88)",
+          right: "372px",
+          top: "4px",
+          transform: "rotate(-104deg) scale(0.9)",
           filter: FILTERS.green,
         }}
         className="absolute w-[68px] h-[88px] max-w-none object-contain"
@@ -164,9 +158,9 @@ export default function MastheadPuzzleArt() {
         alt=""
         loading="eager"
         style={{
-          right: "366px",
-          top: "82px",
-          transform: "rotate(-100deg) scale(0.85)",
+          right: "372px",
+          top: "94px",
+          transform: "rotate(-76deg) scale(0.9)",
           filter: FILTERS.crimson,
         }}
         className="absolute w-[68px] h-[88px] max-w-none object-contain"

@@ -35,8 +35,8 @@ export default function SidebarAtoZ({ items, currentSlug }: SidebarAtoZProps) {
       </button>
 
       <div className={`${openMobile ? "block" : "hidden"} lg:block`}>
-        <div className="border-b-2 border-[#121212] pb-2 mb-3">
-          <h2 className="font-serif text-[18px] font-semibold text-[#121212] m-0">
+        <div className="bg-[#EDF8FC] border-t-2 border-[#0A6C8F] px-3.5 py-2.5 mb-3">
+          <h2 className="font-serif text-[18px] font-semibold text-[#0A5A78] m-0">
             Autism: A to Z
           </h2>
         </div>

@@ -72,10 +72,20 @@ function extractFirstImage(html: string): string | null {
 }
 
 const HUB_SUMMARIES: Record<string, string> = {
+  what_is_autismtruths:
+    "Dr. Ram Kairam's mission to provide parents, caregivers, and clinicians with clear, scientifically validated autism information.",
+  ram_kairam_md:
+    "Biography, clinical credentials, pediatric neurology background, and decades of autism care led by Dr. Ram Kairam.",
   youtube:
     "Watch Dr. Ram Kairam's official Autism Truths YouTube video lectures on early behavioral therapy, clinical cases, and family empowerment.",
   contact_autism_truths:
     "Send a question, resource suggestion, or message directly to the Autism Truths editorial team.",
+  whatIsAutism:
+    "An overview of Autism Spectrum Disorder, its lifelong developmental profile, genetic foundations, and foundational medical guides.",
+  SignsAndSymtoms:
+    "Early warning signs, communication and social differences, sensory sensitivities, and diagnostic criteria for identifying autism.",
+  causes:
+    "What scientific research tells us about the genetic and environmental factors behind autism—and why vaccines do not cause autism.",
   Simon_Baron_Cohen:
     "Selected autism research, sibling recurrence studies, genetics reports, and clinical articles curated by Dr. Kairam.",
   co_morbid_conditions:
@@ -149,8 +159,11 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
 
   return (
     <div className="w-full bg-white">
-      {/* Crisp NYT-Style Section Header with Sub-Section Navigation */}
-      <div className="w-full border-b border-[#E2E2E2] bg-[#FAF9F5]">
+      {/* Crisp Colorful Section Header honoring the original Autism Truths palette */}
+      <div
+        style={{ backgroundColor: category.softBg, borderTopColor: category.color }}
+        className="w-full border-t-2 border-b border-[#E2E2E2]"
+      >
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-4">
           <div className="flex flex-wrap items-center gap-3 text-[12px] tracking-[0.06em] text-[#666666] mb-1.5">
             <Link href="/" className="hover:text-[#0A6C8F]">
@@ -249,7 +262,7 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
                     </div>
 
                     {card.excerpt && (
-                      <p className="mt-3.5 mb-0 text-[14.5px] text-[#444444] leading-relaxed line-clamp-3">
+                      <p className="mt-3.5 mb-0 text-[14.5px] text-[#444444] leading-relaxed">
                         {card.excerpt}
                       </p>
                     )}
@@ -281,7 +294,7 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
                     )}
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-[#EFEFEF]">
+                  <div className="mt-4 pt-2">
                     <Link
                       href={card.href}
                       style={{ color: category.color }}

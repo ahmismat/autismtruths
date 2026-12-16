@@ -141,9 +141,9 @@ h4 {
 
 .at-content .at-pill-heading {
   background: transparent !important;
-  border-bottom: 2px solid var(--at-ink);
+  border-bottom: 1px solid #d9d6cc;
   padding: 0 0 10px 0 !important;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .at-content h2,
@@ -168,9 +168,8 @@ h4 {
   line-height: 1.38 !important;
   letter-spacing: 0 !important;
   word-spacing: 0.04em !important;
-  margin: 26px 0 10px 0;
-  padding-top: 12px;
-  border-top: 1px solid #ececec;
+  margin: 28px 0 10px 0;
+  padding-top: 0;
 }
 
 .at-content h4 {
@@ -211,17 +210,16 @@ h4 {
   font-family: var(--font-fraunces), Georgia, serif !important;
   font-size: 20px !important;
   font-weight: 600 !important;
-  color: var(--at-ink);
+  color: #0a5a78;
   padding: 0 0 8px 0;
-  border-bottom: 1px solid var(--at-ink);
-  margin: 28px 0 14px 0;
+  border-bottom: 1px solid #d4e4ec;
+  margin: 28px 0 12px 0;
 }
 
 .at-content ul.titlw_sub_list {
   list-style: none;
   padding-left: 0;
-  margin: 10px 0 26px 0;
-  border-top: 1px solid #e2e2e2;
+  margin: 6px 0 26px 0;
 }
 
 .at-content ul.titlw_sub_list li {
@@ -643,8 +641,8 @@ h4 {
 /* Compact collapsible References & Citations drawer so main content stays dominant */
 .at-content details.at-refs-collapse {
   margin: 26px 0 18px 0;
-  border: 1px solid #e2e0d8;
-  background-color: #faf9f5;
+  border: 1px solid #cde2ed;
+  background-color: #f3f9fc;
   border-radius: 2px;
 }
 

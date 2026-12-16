@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PRIMARY_NAV } from "@/lib/navigation";
-import AutismTruthsLogo, { PERSONIFIED_PUZZLE_PATH } from "./AutismTruthsLogo";
+import AutismTruthsLogo from "./AutismTruthsLogo";
 import MastheadPuzzleArt from "./MastheadPuzzleArt";
 
 interface SearchDoc {
@@ -133,16 +133,8 @@ export default function SiteHeader() {
             <div className="flex-1 bg-[#1F6B24]" />
             <div className="flex-1 bg-[#A6006D]" />
           </div>
-          <div className="flex-1 flex flex-col items-center justify-center gap-3">
-            <svg viewBox="0 0 64 64" fill="none" className="w-16 h-16">
-              <path d={PERSONIFIED_PUZZLE_PATH} fill="#C81919" />
-            </svg>
-            <span
-              style={{ fontFamily: 'var(--font-montserrat), Verdana, sans-serif' }}
-              className="font-extrabold text-[22px] tracking-[-0.015em] text-[#D81616]"
-            >
-              AutismTruths
-            </span>
+          <div className="flex-1 flex flex-col items-center justify-center">
+            <AutismTruthsLogo />
           </div>
           <div className="h-[1px] w-full bg-[#121212] shrink-0" />
         </div>

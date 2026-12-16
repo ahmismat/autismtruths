@@ -76,8 +76,14 @@ export default async function SubPage({
 
   return (
     <div className="w-full bg-white">
-      {/* Crisp NYT-Style Section Header with Sub-Section Navigation */}
-      <div className="w-full border-b border-[#E2E2E2] bg-[#FAF9F5]">
+      {/* Crisp Section Header tinted with the original Autism Truths section palette */}
+      <div
+        style={{
+          backgroundColor: category ? category.softBg : "#FAF9F5",
+          borderTopColor: category ? category.color : "#0A6C8F",
+        }}
+        className="w-full border-t-2 border-b border-[#E2E2E2]"
+      >
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-5 pb-4">
           <div className="flex flex-wrap items-center gap-3 text-[12px] tracking-[0.06em] text-[#666666] mb-1.5">
             <div>

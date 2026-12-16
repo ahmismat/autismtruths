@@ -11,31 +11,27 @@ function buildTilePath(
   bottom: number,
   left: number
 ): string {
-  const n = s * 0.22; // tab protrusion depth
+  const n = s * 0.22;
   const a = s * 0.36;
   const b = s * 0.42;
   const c = s * 0.58;
   const d = s * 0.64;
 
-  // Top edge (left -> right)
   const topSeg =
     top === 0
       ? `L ${x + s} ${y}`
       : `L ${x + a} ${y} C ${x + b} ${y} ${x + a} ${y - top * n} ${x + s * 0.5} ${y - top * n} C ${x + d} ${y - top * n} ${x + c} ${y} ${x + d} ${y} L ${x + s} ${y}`;
 
-  // Right edge (top -> bottom)
   const rightSeg =
     right === 0
       ? `L ${x + s} ${y + s}`
       : `L ${x + s} ${y + a} C ${x + s} ${y + b} ${x + s + right * n} ${y + a} ${x + s + right * n} ${y + s * 0.5} C ${x + s + right * n} ${y + d} ${x + s} ${y + c} ${x + s} ${y + d} L ${x + s} ${y + s}`;
 
-  // Bottom edge (right -> left)
   const bottomSeg =
     bottom === 0
       ? `L ${x} ${y + s}`
       : `L ${x + d} ${y + s} C ${x + c} ${y + s} ${x + d} ${y + s + bottom * n} ${x + s * 0.5} ${y + s + bottom * n} C ${x + a} ${y + s + bottom * n} ${x + b} ${y + s} ${x + a} ${y + s} L ${x} ${y + s}`;
 
-  // Left edge (bottom -> top)
   const leftSeg =
     left === 0
       ? `L ${x} ${y}`
@@ -61,7 +57,6 @@ interface GridTile {
   fill: string;
 }
 
-// Left wing interlocking cluster (organic staggered inner edge)
 const LEFT_TILES: GridTile[] = [
   { col: 0, row: 0, fill: COLORS.yellow },
   { col: 1, row: 0, fill: COLORS.cream },
@@ -81,7 +76,6 @@ const LEFT_TILES: GridTile[] = [
   { col: 4, row: 2, fill: COLORS.green },
 ];
 
-// Right wing interlocking cluster (mirrored organic staggered inner edge)
 const RIGHT_TILES: GridTile[] = [
   { col: 0, row: 0, fill: COLORS.coral },
   { col: 1, row: 0, fill: COLORS.blue },
@@ -102,7 +96,6 @@ const RIGHT_TILES: GridTile[] = [
 ];
 
 function getEdgeSign(col: number, row: number, side: "top" | "right" | "bottom" | "left") {
-  // Deterministic alternating tab/socket parity so every shared edge interlocks cleanly
   const parity = (col + row) % 2 === 0 ? 1 : -1;
   if (side === "top") return row === 0 ? 0 : parity;
   if (side === "bottom") return -((col + row + 1) % 2 === 0 ? 1 : -1);
@@ -120,8 +113,20 @@ export default function MastheadPuzzleArt() {
       preserveAspectRatio="xMidYMid slice"
       className="absolute inset-0 w-full h-full pointer-events-none select-none"
     >
-      {/* Left interlocked 2D puzzle wing */}
-      <g>
+      <defs>
+        {/* Subtle 2.5D tactile shadow keeping crisp 2D vector sharpness */}
+        <filter id="at-tile-25d" x="-15%" y="-15%" width="130%" height="135%">
+          <feDropShadow dx="0" dy="2.2" stdDeviation="2.2" floodColor="#121212" floodOpacity="0.14" />
+        </filter>
+        <linearGradient id="at-tile-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.22" />
+          <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.08" />
+        </linearGradient>
+      </defs>
+
+      {/* Left interlocked 2.5D vector puzzle wing */}
+      <g filter="url(#at-tile-25d)">
         {LEFT_TILES.map((t) => {
           const x = t.col * S;
           const y = t.row * S;
@@ -135,46 +140,30 @@ export default function MastheadPuzzleArt() {
             getEdgeSign(t.col, t.row, "left")
           );
           return (
-            <path
-              key={`L-${t.col}-${t.row}`}
-              d={d}
-              fill={t.fill}
-              stroke="#FFFFFF"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
+            <g key={`L-${t.col}-${t.row}`}>
+              <path d={d} fill={t.fill} stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+              <path d={d} fill="url(#at-tile-sheen)" />
+            </g>
           );
         })}
 
-        {/* Detached playful 2D pieces drifting inward on the left */}
+        {/* Detached playful 2.5D pieces drifting inward on the left */}
         <g transform="translate(318 22) rotate(14)">
-          <path
-            d={buildTilePath(0, 0, 44, 1, -1, 1, -1)}
-            fill={COLORS.blue}
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-          />
+          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={COLORS.blue} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
         </g>
         <g transform="translate(274 72) rotate(-11)">
-          <path
-            d={buildTilePath(0, 0, 44, -1, 1, -1, 1)}
-            fill={COLORS.orange}
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-          />
+          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={COLORS.orange} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
         <g transform="translate(348 104) rotate(8)">
-          <path
-            d={buildTilePath(0, 0, 40, 1, 1, -1, -1)}
-            fill={COLORS.teal}
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-          />
+          <path d={buildTilePath(0, 0, 40, 1, 1, -1, -1)} fill={COLORS.teal} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 40, 1, 1, -1, -1)} fill="url(#at-tile-sheen)" />
         </g>
       </g>
 
-      {/* Right interlocked 2D puzzle wing */}
-      <g>
+      {/* Right interlocked 2.5D vector puzzle wing */}
+      <g filter="url(#at-tile-25d)">
         {RIGHT_TILES.map((t) => {
           const x = rightOffsetX + t.col * S;
           const y = t.row * S;
@@ -189,41 +178,25 @@ export default function MastheadPuzzleArt() {
             t.col === 0 ? -((t.col + t.row) % 2 === 0 ? 1 : -1) : getEdgeSign(t.col, t.row, "left")
           );
           return (
-            <path
-              key={`R-${t.col}-${t.row}`}
-              d={d}
-              fill={t.fill}
-              stroke="#FFFFFF"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
+            <g key={`R-${t.col}-${t.row}`}>
+              <path d={d} fill={t.fill} stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+              <path d={d} fill="url(#at-tile-sheen)" />
+            </g>
           );
         })}
 
-        {/* Detached playful 2D pieces drifting inward on the right */}
+        {/* Detached playful 2.5D pieces drifting inward on the right */}
         <g transform="translate(1072 24) rotate(-15)">
-          <path
-            d={buildTilePath(0, 0, 44, 1, -1, 1, -1)}
-            fill={COLORS.blue}
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-          />
+          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={COLORS.blue} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
         </g>
         <g transform="translate(1118 68) rotate(12)">
-          <path
-            d={buildTilePath(0, 0, 44, -1, 1, -1, 1)}
-            fill={COLORS.green}
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-          />
+          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={COLORS.green} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
         <g transform="translate(1056 106) rotate(-9)">
-          <path
-            d={buildTilePath(0, 0, 40, -1, -1, 1, 1)}
-            fill={COLORS.coral}
-            stroke="#FFFFFF"
-            strokeWidth="1.6"
-          />
+          <path d={buildTilePath(0, 0, 40, -1, -1, 1, 1)} fill={COLORS.coral} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 40, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
         </g>
       </g>
     </svg>

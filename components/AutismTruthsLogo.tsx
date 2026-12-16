@@ -4,46 +4,69 @@ interface AutismTruthsLogoProps {
   compact?: boolean;
 }
 
+// Modernized crisp vector reconstruction of the original Autism Truths person-shaped puzzle piece:
+// rounded head knob on top, wide shoulders, inward waist cutouts on left & right, arched standing legs below.
+export const PERSONIFIED_PUZZLE_PATH =
+  "M28.4 17.6C28.4 14.8 25.4 12.2 25.4 8.6C25.4 4.8 28.3 2.2 32 2.2C35.7 2.2 38.6 4.8 38.6 8.6C38.6 12.2 35.6 14.8 35.6 17.6H48.2C50.6 17.6 52.4 19.4 52.4 21.8V30.4C52.4 32.5 50.4 34 48.4 33.2C46.8 32.6 44.8 32.8 43.2 34C40.7 35.9 40.7 39.7 43.2 41.6C44.8 42.8 46.8 43 48.4 42.4C50.4 41.6 52.4 43.1 52.4 45.2V54.8C52.4 57.2 50.6 59 48.2 59H38.6C36.4 59 34.9 57.1 35.6 55C36.3 52.9 35.2 49.8 32 49.8C28.8 49.8 27.7 52.9 28.4 55C29.1 57.1 27.6 59 25.4 59H15.8C13.4 59 11.6 57.2 11.6 54.8V45.2C11.6 43.1 13.6 41.6 15.6 42.4C17.2 43 19.2 42.8 20.8 41.6C23.3 39.7 23.3 35.9 20.8 34C19.2 32.8 17.2 32.6 15.6 33.2C13.6 34 11.6 32.5 11.6 30.4V21.8C11.6 19.4 13.4 17.6 15.8 17.6H28.4Z";
+
 export default function AutismTruthsLogo({ compact = false }: AutismTruthsLogoProps) {
   return (
-    <div className="inline-flex items-center gap-3.5 select-none group">
-      {/* Modernized crisp vector version of the original red Autism Truths puzzle piece */}
+    <div className="inline-flex items-center gap-4 select-none">
+      {/* Modernized crisp vector of the original red person-shaped Autism Truths puzzle piece — sized symmetrically to the full lockup height */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${compact ? "w-9 h-9" : "w-14 h-14 sm:w-16 sm:h-16"} shrink-0 transition-transform duration-300 group-hover:scale-105`}
+        className={`${
+          compact ? "w-10 h-10" : "w-16 h-16 sm:w-[70px] sm:h-[70px]"
+        } shrink-0 drop-shadow-[0_4px_10px_rgba(216,22,22,0.24)]`}
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="at-puzzle-red" x1="12" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E62B2B" />
-            <stop offset="100%" stopColor="#B81414" />
+          <linearGradient
+            id="at-original-modern-red"
+            x1="12"
+            y1="2"
+            x2="52"
+            y2="60"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#F52222" />
+            <stop offset="55%" stopColor="#DC1414" />
+            <stop offset="100%" stopColor="#B30E0E" />
           </linearGradient>
         </defs>
+        <path d={PERSONIFIED_PUZZLE_PATH} fill="url(#at-original-modern-red)" />
         <path
-          d="M27.5 15.5C27.5 12.2 24.8 9 24.8 6.8C24.8 3.9 27.6 2 32 2C36.4 2 39.2 3.9 39.2 6.8C39.2 9 36.5 12.2 36.5 15.5H48C50.2 15.5 52 17.3 52 19.5V29.2C52 31.3 50.1 32.8 48.2 32.1C46.5 31.5 44.6 31.6 43 32.8C40.6 34.6 40.6 38.4 43 40.2C44.6 41.4 46.5 41.5 48.2 40.9C50.1 40.2 52 41.7 52 43.8V54C52 56.2 50.2 58 48 58H37.8C35.7 58 34.2 56.1 34.9 54.2C35.5 52.5 35.4 50.6 34.2 49C32.4 46.6 28.6 46.6 26.8 49C25.6 50.6 25.5 52.5 26.1 54.2C26.8 56.1 25.3 58 23.2 58H16C13.8 58 12 56.2 12 54V43.8C12 41.7 13.9 40.2 15.8 40.9C17.5 41.5 19.4 41.4 21 40.2C23.4 38.4 23.4 34.6 21 32.8C19.4 31.6 17.5 31.5 15.8 32.1C13.9 32.8 12 31.3 12 29.2V19.5C12 17.3 13.8 15.5 16 15.5H27.5Z"
-          fill="url(#at-puzzle-red)"
-        />
-        <path
-          d="M27.5 15.5C27.5 12.2 24.8 9 24.8 6.8C24.8 3.9 27.6 2 32 2C36.4 2 39.2 3.9 39.2 6.8C39.2 9 36.5 12.2 36.5 15.5H48C50.2 15.5 52 17.3 52 19.5V29.2C52 31.3 50.1 32.8 48.2 32.1C46.5 31.5 44.6 31.6 43 32.8C40.6 34.6 40.6 38.4 43 40.2C44.6 41.4 46.5 41.5 48.2 40.9C50.1 40.2 52 41.7 52 43.8V54C52 56.2 50.2 58 48 58H37.8C35.7 58 34.2 56.1 34.9 54.2C35.5 52.5 35.4 50.6 34.2 49C32.4 46.6 28.6 46.6 26.8 49C25.6 50.6 25.5 52.5 26.1 54.2C26.8 56.1 25.3 58 23.2 58H16C13.8 58 12 56.2 12 54V43.8C12 41.7 13.9 40.2 15.8 40.9C17.5 41.5 19.4 41.4 21 40.2C23.4 38.4 23.4 34.6 21 32.8C19.4 31.6 17.5 31.5 15.8 32.1C13.9 32.8 12 31.3 12 29.2V19.5C12 17.3 13.8 15.5 16 15.5H27.5Z"
+          d={PERSONIFIED_PUZZLE_PATH}
           stroke="#FFFFFF"
-          strokeWidth="2"
+          strokeOpacity="0.38"
+          strokeWidth="1.25"
           strokeLinejoin="round"
         />
       </svg>
 
-      <div className="flex flex-col leading-none">
+      {/* Original Autism Truths Wordmark Font (Verdana Bold) in Crisp Modernized All-Red */}
+      <div className="inline-flex flex-col items-stretch justify-center leading-none">
         <span
-          className={`font-serif font-extrabold tracking-[-0.03em] text-[#C81919] ${
-            compact ? "text-[22px] sm:text-[24px]" : "text-[31px] sm:text-[40px]"
+          style={{
+            fontFamily: "Verdana, Geneva, Tahoma, sans-serif",
+            textShadow: "0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 10px rgba(10, 90, 120, 0.14)",
+          }}
+          className={`font-bold tracking-[-0.02em] text-[#E01414] leading-[1.04] ${
+            compact ? "text-[22px] sm:text-[24px]" : "text-[31px] sm:text-[42px]"
           }`}
         >
-          Autism<span className="text-[#0A5A78]">Truths</span>
+          AutismTruths
         </span>
         {!compact && (
-          <span className="mt-1.5 text-[10.5px] sm:text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#4E6B7A]">
-            Evidence-Based Autism Reference
+          <span className="mt-2 pt-1.5 border-t border-[#121212]/12 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4A6473] pl-[2px]">
+            <span>Evidence-Based</span>
+            <span
+              className="w-1 h-1 rounded-full bg-[#E01414]/75 mx-1.5 shrink-0"
+              aria-hidden="true"
+            />
+            <span>Autism Reference</span>
           </span>
         )}
       </div>

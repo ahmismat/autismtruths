@@ -22,10 +22,11 @@ export const PRIMARY_NAV: NavCategory[] = [
     tagline: "Mission, Dr. Ram Kairam, and how to get in touch.",
     color: "#DF772E",
     softBg: "#FFF5EC",
-    href: "/what_is_autismtruths/",
+    href: "/about/",
     items: [
       { label: "What is Autism Truths?", href: "/what_is_autismtruths/" },
       { label: "Ram Kairam, MD", href: "/ram_kairam_md/" },
+      { label: "YouTube Video Lectures", href: "/youtube/" },
       { label: "Contact Autism Truths", href: "/contact_autism_truths/" },
     ],
   },
@@ -36,7 +37,7 @@ export const PRIMARY_NAV: NavCategory[] = [
     tagline: "Signs, symptoms, genetics, DSM-V, and scientific research.",
     color: "#0A6C8F",
     softBg: "#EDF8FC",
-    href: "/whatIsAutism/",
+    href: "/understanding/",
     items: [
       { label: "What is autism?", href: "/whatIsAutism/" },
       { label: "Simon Baron-Cohen", href: "/Simon_Baron_Cohen/" },
@@ -53,12 +54,13 @@ export const PRIMARY_NAV: NavCategory[] = [
     tagline: "Evidence-based therapies, symptom care, and unproven claims.",
     color: "#0E7C7B",
     softBg: "#ECF9F8",
-    href: "/evidence_based/",
+    href: "/treatments/",
     items: [
       { label: "Evidence Based", href: "/evidence_based/" },
       { label: "Possible Benefit", href: "/possible_benefit/" },
-      { label: "Unproven/dangerous", href: "/unproven_dangerous/" },
+      { label: "Unproven / Dangerous", href: "/unproven_dangerous/" },
       { label: "For Symptoms", href: "/for_symptoms/" },
+      { label: "Summary of Treatments", href: "/SummaryofTreatmentsforAutismRamKairamMD/" },
     ],
   },
   {
@@ -68,7 +70,7 @@ export const PRIMARY_NAV: NavCategory[] = [
     tagline: "Early Intervention, CPSE, NYC DOE guides, and IEPs.",
     color: "#2E7D32",
     softBg: "#EFF8F0",
-    href: "/early_intervention/",
+    href: "/education/",
     items: [
       { label: "Early Intervention (EI)", href: "/early_intervention/" },
       {
@@ -92,7 +94,7 @@ export const PRIMARY_NAV: NavCategory[] = [
     tagline: "Caregiver guidance, New York directories, and support groups.",
     color: "#A6006D",
     softBg: "#FDF0F8",
-    href: "/managing/",
+    href: "/family-support/",
     items: [
       { label: "Managing Autism & Family Support", href: "/managing/" },
       { label: "New York Resources", href: "/newyorkrespurces/" },

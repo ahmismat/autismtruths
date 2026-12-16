@@ -31,26 +31,34 @@ export const AUTISM_TRUTHS_VIDEOS: VideoItem[] = [
   },
 ];
 
-export default function YouTubeSection({ compact = false }: { compact?: boolean }) {
+export default function YouTubeSection({
+  compact = false,
+  hideHeader = false,
+}: {
+  compact?: boolean;
+  hideHeader?: boolean;
+}) {
   const [activeId, setActiveId] = useState(AUTISM_TRUTHS_VIDEOS[0].id);
   const current =
     AUTISM_TRUTHS_VIDEOS.find((v) => v.id === activeId) || AUTISM_TRUTHS_VIDEOS[0];
 
   return (
     <section aria-label="Dr. Ram Kairam Video Lectures" className={compact ? "" : "mt-10 pt-8 border-t border-[#121212]"}>
-      <div className="border-b border-[#121212] pb-2 mb-4 flex items-baseline justify-between gap-2">
-        <h2 className="font-serif text-[22px] font-semibold text-[#121212] m-0">
-          Video Lectures
-        </h2>
-        <a
-          href="https://www.youtube.com/@autismtruths3959"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[12.5px] text-[#0A6C8F] hover:underline"
-        >
-          YouTube Channel ↗
-        </a>
-      </div>
+      {!hideHeader && (
+        <div className="border-b border-[#121212] pb-2 mb-4 flex items-baseline justify-between gap-2">
+          <h2 className="font-serif text-[22px] font-semibold text-[#121212] m-0">
+            Video Lectures
+          </h2>
+          <a
+            href="https://www.youtube.com/@autismtruths3959"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[12.5px] text-[#0A6C8F] hover:underline"
+          >
+            YouTube Channel ↗
+          </a>
+        </div>
+      )}
 
       {/* Playable Embedded YouTube Player */}
       <div className="w-full aspect-video bg-[#121212] border border-[#E2E2E2] overflow-hidden">

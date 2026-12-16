@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Fraunces, Montserrat, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -7,6 +7,13 @@ import SiteFooter from "@/components/SiteFooter";
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -31,7 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${sourceSans.variable}`}>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${sourceSans.variable} ${montserrat.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-white text-[#121212] antialiased">
         <a
           href="#main-content"

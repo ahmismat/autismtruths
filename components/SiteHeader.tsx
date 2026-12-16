@@ -4,8 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { PRIMARY_NAV } from "@/lib/navigation";
-import AutismTruthsLogo from "./AutismTruthsLogo";
-import ThreeCircleMedallion from "./ThreeCircleMedallion";
+import AutismTruthsLogo, { PERSONIFIED_PUZZLE_PATH } from "./AutismTruthsLogo";
 
 interface SearchDoc {
   slug: string;
@@ -64,8 +63,8 @@ export default function SiteHeader() {
     window.setTimeout(() => {
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
       router.push("/");
-    }, 240);
-    window.setTimeout(() => setRefreshing(false), 620);
+    }, 350);
+    window.setTimeout(() => setRefreshing(false), 1050);
   }
 
   // Lazy-load search index on first focus so live Ctrl+F-style recommendations are instant
@@ -120,11 +119,11 @@ export default function SiteHeader() {
 
   return (
     <header className="w-full bg-white relative">
-      {/* Refined NYT Editorial Curtain Transition on Logo Click */}
+      {/* Clean Static Editorial Overlay on Logo Click (~1s hold) */}
       {refreshing && (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-[100] pointer-events-none flex flex-col bg-[#FAF9F5] at-editorial-curtain"
+          className="fixed inset-0 z-[100] pointer-events-none flex flex-col bg-[#FAF9F5] at-editorial-hold"
         >
           <div className="h-[3px] w-full flex shrink-0">
             <div className="flex-1 bg-[#DF772E]" />
@@ -134,18 +133,14 @@ export default function SiteHeader() {
             <div className="flex-1 bg-[#A6006D]" />
           </div>
           <div className="flex-1 flex flex-col items-center justify-center gap-3">
-            <svg
-              viewBox="0 0 64 64"
-              fill="none"
-              className="w-16 h-16 at-editorial-emblem"
-            >
-              <path
-                d="M27.5 15.5C27.5 12.2 24.8 9 24.8 6.8C24.8 3.9 27.6 2 32 2C36.4 2 39.2 3.9 39.2 6.8C39.2 9 36.5 12.2 36.5 15.5H48C50.2 15.5 52 17.3 52 19.5V29.2C52 31.3 50.1 32.8 48.2 32.1C46.5 31.5 44.6 31.6 43 32.8C40.6 34.6 40.6 38.4 43 40.2C44.6 41.4 46.5 41.5 48.2 40.9C50.1 40.2 52 41.7 52 43.8V54C52 56.2 50.2 58 48 58H37.8C35.7 58 34.2 56.1 34.9 54.2C35.5 52.5 35.4 50.6 34.2 49C32.4 46.6 28.6 46.6 26.8 49C25.6 50.6 25.5 52.5 26.1 54.2C26.8 56.1 25.3 58 23.2 58H16C13.8 58 12 56.2 12 54V43.8C12 41.7 13.9 40.2 15.8 40.9C17.5 41.5 19.4 41.4 21 40.2C23.4 38.4 23.4 34.6 21 32.8C19.4 31.6 17.5 31.5 15.8 32.1C13.9 32.8 12 31.3 12 29.2V19.5C12 17.3 13.8 15.5 16 15.5H27.5Z"
-                fill="#C81919"
-              />
+            <svg viewBox="0 0 64 64" fill="none" className="w-16 h-16">
+              <path d={PERSONIFIED_PUZZLE_PATH} fill="#C81919" />
             </svg>
-            <span className="font-serif text-[22px] tracking-[-0.02em] text-[#121212] at-editorial-emblem">
-              Autism<span className="text-[#0A5A78]">Truths</span>
+            <span
+              style={{ fontFamily: 'var(--font-montserrat), Verdana, sans-serif' }}
+              className="font-extrabold text-[22px] tracking-[-0.015em] text-[#D81616]"
+            >
+              AutismTruths
             </span>
           </div>
           <div className="h-[1px] w-full bg-[#121212] shrink-0" />
@@ -162,7 +157,7 @@ export default function SiteHeader() {
       </div>
 
       {/* Top Editorial Utility Row */}
-      <div className="border-b border-[#E5E5E5]">
+      <div className="bg-white">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-2 flex items-center justify-between gap-4 text-[13px] font-normal text-[#555555]">
           <div className="hidden md:flex items-center gap-4">
             <Link href="/" className="hover:text-[#121212] transition-colors">
@@ -270,21 +265,43 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      {/* Centered NYT-Style Masthead with 3-Circle Children Medallion */}
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-4 grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
-        <div className="hidden sm:flex justify-start">
-          <ThreeCircleMedallion />
-        </div>
-        <div className="flex justify-center">
+      {/* Centered Masthead — Full-Bleed Vibrant Colorful Puzzle Backdrop on Pure White */}
+      <div
+        className="relative overflow-hidden bg-white"
+        style={{
+          backgroundImage: `url('${process.env.NEXT_PUBLIC_BASE_PATH || ""}/assets/images/masthead-puzzle-bg.jpg')`,
+          backgroundSize: "100% auto",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        {/* Soft vertical white fade top & bottom so puzzle pieces blend seamlessly with zero hard cutoffs */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0) 80%, #ffffff 100%)",
+          }}
+        />
+        {/* Soft white center shield on mobile so logo stays crisp over the puzzle pieces */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 md:hidden pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 78% 92% at 50% 50%, rgba(255, 255, 255, 0.96) 55%, rgba(255, 255, 255, 0.2) 100%)",
+          }}
+        />
+        <div className="relative z-20 max-w-[1380px] mx-auto px-4 sm:px-8 py-9 sm:py-11 flex items-center justify-center">
           <Link
             href="/"
             onClick={handleLogoClick}
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C8F] rounded transition-transform duration-200 active:scale-[0.98]"
+            className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A6C8F] rounded"
           >
             <AutismTruthsLogo />
           </Link>
         </div>
-        <div className="hidden sm:block" aria-hidden="true" />
       </div>
 
       {/* Desktop Double-Rule Editorial Navigation Bar */}

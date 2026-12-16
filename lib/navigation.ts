@@ -92,7 +92,7 @@ export const PRIMARY_NAV: NavCategory[] = [
     label: "Family Support",
     shortLabel: "Family Support",
     tagline: "Caregiver guidance, New York directories, and support groups.",
-    color: "#E01E26",
+    color: "#D9433E",
     softBg: "#FEF0F0",
     href: "/family-support/",
     items: [

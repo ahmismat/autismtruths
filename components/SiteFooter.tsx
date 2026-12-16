@@ -42,7 +42,7 @@ export default function SiteFooter() {
         <div className="flex-1 bg-[#0086C9]" />
         <div className="flex-1 bg-[#00A6A6]" />
         <div className="flex-1 bg-[#2EA043]" />
-        <div className="flex-1 bg-[#E01E26]" />
+        <div className="flex-1 bg-[#D9433E]" />
       </div>
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">

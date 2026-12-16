@@ -52,8 +52,8 @@ const PALETTE = {
   amber: "#F9AE3B",
   green: "#2EA043",
   lime: "#5CC56F",
-  crimson: "#E01E26",
-  coral: "#F25A5F",
+  crimson: "#D9433E",
+  coral: "#D9433E",
 };
 
 interface GridTile {

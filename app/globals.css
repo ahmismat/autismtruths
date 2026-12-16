@@ -708,6 +708,88 @@ h4 {
   max-width: 100%;
 }
 
+/* Clean 2-column Resource Directory Cards (Autism Speaks NY Directory) */
+.at-content .at-dir-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #d4e4ec;
+}
+
+@media (min-width: 768px) {
+  .at-content .at-dir-hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+.at-content a.at-dir-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  background-color: #0086c9;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease;
+}
+
+.at-content a.at-dir-cta:hover {
+  background-color: #006da6;
+  color: #ffffff !important;
+}
+
+.at-content .at-dir-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .at-content .at-dir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.at-content .at-dir-card {
+  background-color: #f4fafe;
+  border: 1px solid #cbe4f3;
+  border-top: 2px solid #0086c9;
+  padding: 18px 20px;
+}
+
+.at-content .at-dir-card h3 {
+  margin: 0 0 12px 0 !important;
+  font-size: 18px !important;
+  color: #0a5a78 !important;
+}
+
+.at-content .at-dir-card ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.at-content .at-dir-card li {
+  padding: 6px 0;
+  margin: 0 !important;
+  border-bottom: 1px solid #dceef8;
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+}
+
+.at-content .at-dir-card li:last-child {
+  border-bottom: none;
+}
+
 mark.at-hl {
   background-color: #fff0a6;
   color: #121212;

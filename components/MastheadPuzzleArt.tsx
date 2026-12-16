@@ -1,48 +1,10 @@
 import React from "react";
 
-// Generates a rounded, chunky, friendly jigsaw tile matching the exact tactile silhouette of the AutismTruths logo emblem.
-// Each edge is 0 (flat), +1 (outward rounded tab), or -1 (inward rounded socket).
-function buildLogoStyleTilePath(
-  x: number,
-  y: number,
-  s: number,
-  top: number,
-  right: number,
-  bottom: number,
-  left: number
-): string {
-  const n = s * 0.25; // generous rounded knob depth matching the logo puzzle piece
-  const a = s * 0.34;
-  const b = s * 0.41;
-  const c = s * 0.59;
-  const d = s * 0.66;
+// Exact person-shaped puzzle piece silhouette copied directly from the AutismTruths logo emblem
+const LOGO_PUZZLE_PATH =
+  "M28.4 17.6C28.4 14.8 25.4 12.2 25.4 8.6C25.4 4.8 28.3 2.2 32 2.2C35.7 2.2 38.6 4.8 38.6 8.6C38.6 12.2 35.6 14.8 35.6 17.6H48.2C50.6 17.6 52.4 19.4 52.4 21.8V30.4C52.4 32.5 50.4 34 48.4 33.2C46.8 32.6 44.8 32.8 43.2 34C40.7 35.9 40.7 39.7 43.2 41.6C44.8 42.8 46.8 43 48.4 42.4C50.4 41.6 52.4 43.1 52.4 45.2V54.8C52.4 57.2 50.6 59 48.2 59H38.6C36.4 59 34.9 57.1 35.6 55C36.3 52.9 35.2 49.8 32 49.8C28.8 49.8 27.7 52.9 28.4 55C29.1 57.1 27.6 59 25.4 59H15.8C13.4 59 11.6 57.2 11.6 54.8V45.2C11.6 43.1 13.6 41.6 15.6 42.4C17.2 43 19.2 42.8 20.8 41.6C23.3 39.7 23.3 35.9 20.8 34C19.2 32.8 17.2 32.6 15.6 33.2C13.6 34 11.6 32.5 11.6 30.4V21.8C11.6 19.4 13.4 17.6 15.8 17.6H28.4Z";
 
-  const topSeg =
-    top === 0
-      ? `L ${x + s} ${y}`
-      : `L ${x + a} ${y} C ${x + b} ${y} ${x + a - s * 0.03} ${y - top * n} ${x + s * 0.5} ${y - top * n} C ${x + d + s * 0.03} ${y - top * n} ${x + c} ${y} ${x + d} ${y} L ${x + s} ${y}`;
-
-  const rightSeg =
-    right === 0
-      ? `L ${x + s} ${y + s}`
-      : `L ${x + s} ${y + a} C ${x + s} ${y + b} ${x + s + right * n} ${y + a - s * 0.03} ${x + s + right * n} ${y + s * 0.5} C ${x + s + right * n} ${y + d + s * 0.03} ${x + s} ${y + c} ${x + s} ${y + d} L ${x + s} ${y + s}`;
-
-  const bottomSeg =
-    bottom === 0
-      ? `L ${x} ${y + s}`
-      : `L ${x + d} ${y + s} C ${x + c} ${y + s} ${x + d + s * 0.03} ${y + s + bottom * n} ${x + s * 0.5} ${y + s + bottom * n} C ${x + a - s * 0.03} ${y + s + bottom * n} ${x + b} ${y + s} ${x + a} ${y + s} L ${x} ${y + s}`;
-
-  const leftSeg =
-    left === 0
-      ? `L ${x} ${y}`
-      : `L ${x} ${y + d} C ${x} ${y + c} ${x - left * n} ${y + d + s * 0.03} ${x - left * n} ${y + s * 0.5} C ${x - left * n} ${y + a - s * 0.03} ${x} ${y + b} ${x} ${y + a} L ${x} ${y}`;
-
-  return `M ${x} ${y} ${topSeg} ${rightSeg} ${bottomSeg} ${leftSeg} Z`;
-}
-
-const S = 56;
-
-// ONE single unified vibrant Autism Truths 5-color palette matching the #D9433E logo emblem
+// Unified vibrant 5-color Autism Truths palette
 const PALETTE = {
   blue: "#0086C9",
   sky: "#3EB5EC",
@@ -54,55 +16,67 @@ const PALETTE = {
   crimson: "#D9433E",
 };
 
-interface GridTile {
-  col: number;
-  row: number;
+interface Piece {
+  x: number;
+  y: number;
+  scale: number;
+  rotate: number;
   fill: string;
 }
 
-// ASYMMETRICAL LEFT WING (columns 0..4, x = 0..280) with intentional missing puzzle holes
-const LEFT_TILES: GridTile[] = [
-  { col: 0, row: 0, fill: PALETTE.orange },
-  { col: 1, row: 0, fill: PALETTE.sky },
-  { col: 3, row: 0, fill: PALETTE.teal },
-  { col: 4, row: 0, fill: PALETTE.amber },
+// Flat, thin-bordered, exact logo-shaped puzzle pieces arranged in asymmetrical waves with missing cutouts & zero overlap
+const LEFT_PIECES: Piece[] = [
+  // Row 0 (top wave)
+  { x: 6, y: 2, scale: 0.92, rotate: 0, fill: PALETTE.orange },
+  { x: 66, y: 2, scale: 0.92, rotate: 0, fill: PALETTE.sky },
+  // gap at x=126 (missing piece)
+  { x: 186, y: 2, scale: 0.92, rotate: 0, fill: PALETTE.teal },
+  { x: 246, y: 2, scale: 0.92, rotate: 0, fill: PALETTE.amber },
 
-  { col: 0, row: 1, fill: PALETTE.blue },
-  { col: 1, row: 1, fill: PALETTE.lime },
-  { col: 2, row: 1, fill: PALETTE.crimson },
-  { col: 3, row: 1, fill: PALETTE.blue },
+  // Row 1 (middle wave)
+  { x: 6, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.blue },
+  { x: 66, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.lime },
+  { x: 126, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.crimson },
+  { x: 186, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.blue },
 
-  { col: 0, row: 2, fill: PALETTE.teal },
-  { col: 2, row: 2, fill: PALETTE.amber },
+  // Row 2 (bottom wave)
+  { x: 6, y: 112, scale: 0.92, rotate: 0, fill: PALETTE.teal },
+  // gap at x=66 (missing piece)
+  { x: 126, y: 112, scale: 0.92, rotate: 0, fill: PALETTE.amber },
+
+  // Loose detached logo pieces drifting playfully inward (well-spaced, zero overlap)
+  { x: 326, y: 10, scale: 0.82, rotate: 14, fill: PALETTE.green },
+  { x: 280, y: 92, scale: 0.86, rotate: -12, fill: PALETTE.sky },
+  { x: 388, y: 74, scale: 0.72, rotate: 9, fill: PALETTE.orange },
 ];
 
-// ASYMMETRICAL RIGHT WING (columns 0..4, x = 1160..1440) with intentional missing puzzle holes
-const RIGHT_TILES: GridTile[] = [
-  { col: 2, row: 0, fill: PALETTE.green },
-  { col: 4, row: 0, fill: PALETTE.crimson },
+const RIGHT_PIECES: Piece[] = [
+  // Row 0 (top wave)
+  { x: 1254, y: 2, scale: 0.92, rotate: 0, fill: PALETTE.green },
+  // gap at x=1314 (missing piece)
+  { x: 1374, y: 2, scale: 0.92, rotate: 0, fill: PALETTE.crimson },
 
-  { col: 1, row: 1, fill: PALETTE.amber },
-  { col: 2, row: 1, fill: PALETTE.teal },
-  { col: 3, row: 1, fill: PALETTE.sky },
-  { col: 4, row: 1, fill: PALETTE.orange },
+  // Row 1 (middle wave)
+  { x: 1194, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.amber },
+  { x: 1254, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.teal },
+  { x: 1314, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.sky },
+  { x: 1374, y: 58, scale: 0.92, rotate: 0, fill: PALETTE.orange },
 
-  { col: 0, row: 2, fill: PALETTE.blue },
-  { col: 1, row: 2, fill: PALETTE.lime },
-  { col: 3, row: 2, fill: PALETTE.blue },
-  { col: 4, row: 2, fill: PALETTE.teal },
+  // Row 2 (bottom wave)
+  { x: 1134, y: 112, scale: 0.92, rotate: 0, fill: PALETTE.blue },
+  { x: 1194, y: 112, scale: 0.92, rotate: 0, fill: PALETTE.lime },
+  // gap at x=1254 (missing piece)
+  { x: 1314, y: 112, scale: 0.92, rotate: 0, fill: PALETTE.blue },
+  { x: 1374, y: 112, scale: 0.92, rotate: 0, fill: PALETTE.teal },
+
+  // Loose detached logo pieces drifting playfully inward (well-spaced, zero overlap)
+  { x: 1152, y: 6, scale: 0.82, rotate: -14, fill: PALETTE.blue },
+  { x: 1054, y: 22, scale: 0.82, rotate: 12, fill: PALETTE.green },
+  { x: 1068, y: 102, scale: 0.78, rotate: -10, fill: PALETTE.crimson },
+  { x: 992, y: 66, scale: 0.72, rotate: 10, fill: PALETTE.amber },
 ];
-
-function getEdgeSign(col: number, row: number, side: "top" | "right" | "bottom" | "left") {
-  const parity = (col + row) % 2 === 0 ? 1 : -1;
-  if (side === "top") return row === 0 ? 0 : parity;
-  if (side === "bottom") return -((col + row + 1) % 2 === 0 ? 1 : -1);
-  if (side === "left") return col === 0 ? 0 : -parity;
-  return (col + 1 + row) % 2 === 0 ? 1 : -1;
-}
 
 export default function MastheadPuzzleArt() {
-  const rightOffsetX = 1440 - 5 * S; // 1160
-
   return (
     <svg
       aria-hidden="true"
@@ -110,97 +84,20 @@ export default function MastheadPuzzleArt() {
       preserveAspectRatio="xMidYMid slice"
       className="absolute inset-0 w-full h-full pointer-events-none select-none"
     >
-      <defs>
-        {/* Crisp soft shadow matching the logo puzzle emblem */}
-        <filter id="at-logo-tile-shadow" x="-18%" y="-18%" width="136%" height="140%">
-          <feDropShadow dx="0" dy="2.5" stdDeviation="2.4" floodColor="#182B3A" floodOpacity="0.18" />
-        </filter>
-        {/* Soft glossy pillow sheen matching the remastered original logo puzzle piece */}
-        <radialGradient id="at-logo-tile-gloss" cx="38%" cy="28%" r="72%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
-          <stop offset="48%" stopColor="#FFFFFF" stopOpacity="0.06" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0.14" />
-        </radialGradient>
-      </defs>
-
-      {/* Left interlocked logo-style glossy puzzle wing with crisp white border */}
-      <g filter="url(#at-logo-tile-shadow)">
-        {LEFT_TILES.map((t) => {
-          const x = t.col * S;
-          const y = t.row * S;
-          const d = buildLogoStyleTilePath(
-            x,
-            y,
-            S,
-            getEdgeSign(t.col, t.row, "top"),
-            getEdgeSign(t.col, t.row, "right"),
-            getEdgeSign(t.col, t.row, "bottom"),
-            getEdgeSign(t.col, t.row, "left")
-          );
-          return (
-            <g key={`L-${t.col}-${t.row}`}>
-              <path d={d} fill={t.fill} stroke="#FFFFFF" strokeWidth="2.6" strokeLinejoin="round" />
-              <path d={d} fill="url(#at-logo-tile-gloss)" />
-            </g>
-          );
-        })}
-
-        {/* Well-spaced loose floating logo-style pieces on the left */}
-        <g transform="translate(336 16) rotate(14)">
-          <path d={buildLogoStyleTilePath(0, 0, 38, 1, -1, 1, -1)} fill={PALETTE.green} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 38, 1, -1, 1, -1)} fill="url(#at-logo-tile-gloss)" />
+      {[...LEFT_PIECES, ...RIGHT_PIECES].map((p, idx) => (
+        <g
+          key={idx}
+          transform={`translate(${p.x} ${p.y}) rotate(${p.rotate} 32 32) scale(${p.scale})`}
+        >
+          <path
+            d={LOGO_PUZZLE_PATH}
+            fill={p.fill}
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
         </g>
-        <g transform="translate(292 96) rotate(-13)">
-          <path d={buildLogoStyleTilePath(0, 0, 40, -1, 1, -1, 1)} fill={PALETTE.sky} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 40, -1, 1, -1, 1)} fill="url(#at-logo-tile-gloss)" />
-        </g>
-        <g transform="translate(396 74) rotate(9)">
-          <path d={buildLogoStyleTilePath(0, 0, 34, 1, 1, -1, -1)} fill={PALETTE.orange} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 34, 1, 1, -1, -1)} fill="url(#at-logo-tile-gloss)" />
-        </g>
-      </g>
-
-      {/* Right interlocked logo-style glossy puzzle wing with crisp white border */}
-      <g filter="url(#at-logo-tile-shadow)">
-        {RIGHT_TILES.map((t) => {
-          const x = rightOffsetX + t.col * S;
-          const y = t.row * S;
-          const isOuterRight = t.col === 4;
-          const d = buildLogoStyleTilePath(
-            x,
-            y,
-            S,
-            getEdgeSign(t.col, t.row, "top"),
-            isOuterRight ? 0 : getEdgeSign(t.col, t.row, "right"),
-            getEdgeSign(t.col, t.row, "bottom"),
-            t.col === 0 ? -((t.col + t.row) % 2 === 0 ? 1 : -1) : getEdgeSign(t.col, t.row, "left")
-          );
-          return (
-            <g key={`R-${t.col}-${t.row}`}>
-              <path d={d} fill={t.fill} stroke="#FFFFFF" strokeWidth="2.6" strokeLinejoin="round" />
-              <path d={d} fill="url(#at-logo-tile-gloss)" />
-            </g>
-          );
-        })}
-
-        {/* Well-spaced loose floating logo-style pieces on the right */}
-        <g transform="translate(1164 16) rotate(-14)">
-          <path d={buildLogoStyleTilePath(0, 0, 38, 1, -1, 1, -1)} fill={PALETTE.blue} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 38, 1, -1, 1, -1)} fill="url(#at-logo-tile-gloss)" />
-        </g>
-        <g transform="translate(1062 28) rotate(13)">
-          <path d={buildLogoStyleTilePath(0, 0, 38, -1, 1, -1, 1)} fill={PALETTE.green} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 38, -1, 1, -1, 1)} fill="url(#at-logo-tile-gloss)" />
-        </g>
-        <g transform="translate(1084 104) rotate(-10)">
-          <path d={buildLogoStyleTilePath(0, 0, 36, 1, 1, -1, -1)} fill={PALETTE.crimson} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 36, 1, 1, -1, -1)} fill="url(#at-logo-tile-gloss)" />
-        </g>
-        <g transform="translate(1004 72) rotate(11)">
-          <path d={buildLogoStyleTilePath(0, 0, 34, -1, -1, 1, 1)} fill={PALETTE.amber} stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
-          <path d={buildLogoStyleTilePath(0, 0, 34, -1, -1, 1, 1)} fill="url(#at-logo-tile-gloss)" />
-        </g>
-      </g>
+      ))}
     </svg>
   );
 }

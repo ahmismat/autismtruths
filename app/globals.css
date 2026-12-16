@@ -555,6 +555,73 @@ mark.at-hl-active {
   color: #ffffff;
 }
 
+@keyframes at-editorial-wipe {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes at-editorial-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes at-medallion-halo {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.at-editorial-curtain {
+  will-change: transform, opacity;
+  animation: at-editorial-wipe 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.at-editorial-emblem {
+  will-change: transform, opacity;
+  animation: at-editorial-mark 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.at-medallion-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid;
+  animation: at-medallion-halo 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (max-width: 767px) {
   .at-content table,
   .at-content tbody,

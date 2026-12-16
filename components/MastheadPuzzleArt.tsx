@@ -42,21 +42,16 @@ function buildTilePath(
 
 const S = 56;
 
-// Harmonized 100% with the Autism Truths site theme palette
-// (Understanding Blue, About Terracotta, Treatments Teal, Education Green, Family Berry, Logo Crimson, Warm Ivory)
-const THEME = {
-  blue: "#0A6C8F",
-  blueSoft: "#4EA1C1",
-  orange: "#DF772E",
-  orangeSoft: "#F0A062",
-  teal: "#0E7C7B",
-  tealSoft: "#4EAEAD",
-  green: "#2E7D32",
-  greenSoft: "#63A967",
-  berry: "#A6006D",
-  berrySoft: "#C8559D",
-  crimson: "#DE1616",
-  ivory: "#F4F2EC",
+// Bright, light-yet-vibrant original Autism Truths spectrum palette (ZERO gray or dull beige)
+const VIBRANT = {
+  sky: "#4BC3EA",
+  ocean: "#1B8AC4",
+  teal: "#2AB9B5",
+  mint: "#4DC27B",
+  gold: "#F9CE48",
+  tangerine: "#F3913B",
+  coral: "#EE5D4E",
+  berry: "#D9529E",
 };
 
 interface GridTile {
@@ -65,50 +60,44 @@ interface GridTile {
   fill: string;
 }
 
-// Fuller 6-column left interlocking wing in the exact unified site palette
+// ASYMMETRICAL LEFT WAVE: wide cascading sweep at top (6 cols) tapering organically to 3 cols at bottom
 const LEFT_TILES: GridTile[] = [
-  { col: 0, row: 0, fill: THEME.orange },
-  { col: 1, row: 0, fill: THEME.ivory },
-  { col: 2, row: 0, fill: THEME.blue },
-  { col: 3, row: 0, fill: THEME.tealSoft },
-  { col: 4, row: 0, fill: THEME.orangeSoft },
-  { col: 5, row: 0, fill: THEME.blueSoft },
+  { col: 0, row: 0, fill: VIBRANT.tangerine },
+  { col: 1, row: 0, fill: VIBRANT.sky },
+  { col: 2, row: 0, fill: VIBRANT.gold },
+  { col: 3, row: 0, fill: VIBRANT.teal },
+  { col: 4, row: 0, fill: VIBRANT.berry },
+  { col: 5, row: 0, fill: VIBRANT.sky },
 
-  { col: 0, row: 1, fill: THEME.blue },
-  { col: 1, row: 1, fill: THEME.berrySoft },
-  { col: 2, row: 1, fill: THEME.greenSoft },
-  { col: 3, row: 1, fill: THEME.orange },
-  { col: 4, row: 1, fill: THEME.teal },
+  { col: 0, row: 1, fill: VIBRANT.ocean },
+  { col: 1, row: 1, fill: VIBRANT.mint },
+  { col: 2, row: 1, fill: VIBRANT.coral },
+  { col: 3, row: 1, fill: VIBRANT.tangerine },
+  { col: 4, row: 1, fill: VIBRANT.gold },
 
-  { col: 0, row: 2, fill: THEME.teal },
-  { col: 1, row: 2, fill: THEME.blueSoft },
-  { col: 2, row: 2, fill: THEME.orangeSoft },
-  { col: 3, row: 2, fill: THEME.blue },
-  { col: 4, row: 2, fill: THEME.green },
-  { col: 5, row: 2, fill: THEME.ivory },
+  { col: 0, row: 2, fill: VIBRANT.teal },
+  { col: 1, row: 2, fill: VIBRANT.gold },
+  { col: 2, row: 2, fill: VIBRANT.ocean },
 ];
 
-// Fuller 6-column right interlocking wing (harmonized mirror)
+// ASYMMETRICAL RIGHT WAVE: opposite organic diagonal — compact at top (3 cols), sweeping wide at bottom (6 cols)
 const RIGHT_TILES: GridTile[] = [
-  { col: 0, row: 0, fill: THEME.tealSoft },
-  { col: 1, row: 0, fill: THEME.orangeSoft },
-  { col: 2, row: 0, fill: THEME.blue },
-  { col: 3, row: 0, fill: THEME.greenSoft },
-  { col: 4, row: 0, fill: THEME.ivory },
-  { col: 5, row: 0, fill: THEME.orange },
+  { col: 3, row: 0, fill: VIBRANT.mint },
+  { col: 4, row: 0, fill: VIBRANT.sky },
+  { col: 5, row: 0, fill: VIBRANT.coral },
 
-  { col: 1, row: 1, fill: THEME.blueSoft },
-  { col: 2, row: 1, fill: THEME.teal },
-  { col: 3, row: 1, fill: THEME.berrySoft },
-  { col: 4, row: 1, fill: THEME.orange },
-  { col: 5, row: 1, fill: THEME.blue },
+  { col: 1, row: 1, fill: VIBRANT.gold },
+  { col: 2, row: 1, fill: VIBRANT.teal },
+  { col: 3, row: 1, fill: VIBRANT.berry },
+  { col: 4, row: 1, fill: VIBRANT.tangerine },
+  { col: 5, row: 1, fill: VIBRANT.ocean },
 
-  { col: 0, row: 2, fill: THEME.ivory },
-  { col: 1, row: 2, fill: THEME.green },
-  { col: 2, row: 2, fill: THEME.orangeSoft },
-  { col: 3, row: 2, fill: THEME.blue },
-  { col: 4, row: 2, fill: THEME.tealSoft },
-  { col: 5, row: 2, fill: THEME.berry },
+  { col: 0, row: 2, fill: VIBRANT.sky },
+  { col: 1, row: 2, fill: VIBRANT.coral },
+  { col: 2, row: 2, fill: VIBRANT.mint },
+  { col: 3, row: 2, fill: VIBRANT.ocean },
+  { col: 4, row: 2, fill: VIBRANT.gold },
+  { col: 5, row: 2, fill: VIBRANT.teal },
 ];
 
 function getEdgeSign(col: number, row: number, side: "top" | "right" | "bottom" | "left") {
@@ -131,16 +120,16 @@ export default function MastheadPuzzleArt() {
     >
       <defs>
         <filter id="at-tile-25d" x="-15%" y="-15%" width="130%" height="135%">
-          <feDropShadow dx="0" dy="2.2" stdDeviation="2.2" floodColor="#121212" floodOpacity="0.14" />
+          <feDropShadow dx="0" dy="2.2" stdDeviation="2.2" floodColor="#0A3A52" floodOpacity="0.14" />
         </filter>
         <linearGradient id="at-tile-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.24" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.28" />
           <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000000" stopOpacity="0.09" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.07" />
         </linearGradient>
       </defs>
 
-      {/* Left interlocked 2.5D vector puzzle wing */}
+      {/* Left abstract cascading 2.5D vector puzzle wing */}
       <g filter="url(#at-tile-25d)">
         {LEFT_TILES.map((t) => {
           const x = t.col * S;
@@ -162,26 +151,26 @@ export default function MastheadPuzzleArt() {
           );
         })}
 
-        {/* Detached playful 2.5D pieces drifting inward on the left */}
-        <g transform="translate(362 16) rotate(14)">
-          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={THEME.blue} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
+        {/* Creative asymmetrical floating pieces breaking away organically on the left */}
+        <g transform="translate(376 14) rotate(18)">
+          <path d={buildTilePath(0, 0, 42, 1, -1, 1, -1)} fill={VIBRANT.mint} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 42, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(314 66) rotate(-11)">
-          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={THEME.orange} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(318 76) rotate(-14)">
+          <path d={buildTilePath(0, 0, 48, -1, 1, -1, 1)} fill={VIBRANT.sky} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 48, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(396 76) rotate(9)">
-          <path d={buildTilePath(0, 0, 38, 1, 1, -1, -1)} fill={THEME.tealSoft} stroke="#FFFFFF" strokeWidth="1.5" />
+        <g transform="translate(216 116) rotate(11)">
+          <path d={buildTilePath(0, 0, 38, 1, 1, -1, -1)} fill={VIBRANT.berry} stroke="#FFFFFF" strokeWidth="1.5" />
           <path d={buildTilePath(0, 0, 38, 1, 1, -1, -1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(368 116) rotate(-8)">
-          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill={THEME.berrySoft} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(414 96) rotate(-9)">
+          <path d={buildTilePath(0, 0, 32, -1, -1, 1, 1)} fill={VIBRANT.gold} stroke="#FFFFFF" strokeWidth="1.4" />
+          <path d={buildTilePath(0, 0, 32, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
         </g>
       </g>
 
-      {/* Right interlocked 2.5D vector puzzle wing */}
+      {/* Right abstract ascending 2.5D vector puzzle wing */}
       <g filter="url(#at-tile-25d)">
         {RIGHT_TILES.map((t) => {
           const x = rightOffsetX + t.col * S;
@@ -204,22 +193,22 @@ export default function MastheadPuzzleArt() {
           );
         })}
 
-        {/* Detached playful 2.5D pieces drifting inward on the right */}
-        <g transform="translate(1030 18) rotate(-14)">
-          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill={THEME.blue} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 44, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
+        {/* Creative asymmetrical floating pieces breaking away organically on the right */}
+        <g transform="translate(1156 12) rotate(-16)">
+          <path d={buildTilePath(0, 0, 40, 1, -1, 1, -1)} fill={VIBRANT.tangerine} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 40, 1, -1, 1, -1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(1078 66) rotate(12)">
-          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill={THEME.greenSoft} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 44, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(1070 30) rotate(13)">
+          <path d={buildTilePath(0, 0, 46, -1, 1, -1, 1)} fill={VIBRANT.sky} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 46, -1, 1, -1, 1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(1002 74) rotate(-9)">
-          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill={THEME.orangeSoft} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 38, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(1006 88) rotate(-12)">
+          <path d={buildTilePath(0, 0, 36, 1, 1, -1, -1)} fill={VIBRANT.coral} stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d={buildTilePath(0, 0, 36, 1, 1, -1, -1)} fill="url(#at-tile-sheen)" />
         </g>
-        <g transform="translate(1036 116) rotate(8)">
-          <path d={buildTilePath(0, 0, 38, 1, -1, -1, 1)} fill={THEME.crimson} stroke="#FFFFFF" strokeWidth="1.5" />
-          <path d={buildTilePath(0, 0, 38, 1, -1, -1, 1)} fill="url(#at-tile-sheen)" />
+        <g transform="translate(1038 14) rotate(7)">
+          <path d={buildTilePath(0, 0, 30, -1, -1, 1, 1)} fill={VIBRANT.mint} stroke="#FFFFFF" strokeWidth="1.4" />
+          <path d={buildTilePath(0, 0, 30, -1, -1, 1, 1)} fill="url(#at-tile-sheen)" />
         </g>
       </g>
     </svg>

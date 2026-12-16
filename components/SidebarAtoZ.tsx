@@ -34,8 +34,10 @@ export default function SidebarAtoZ({ items, currentSlug }: SidebarAtoZProps) {
         <span>{openMobile ? "Hide" : "Browse"}</span>
       </button>
 
-      <div className={`${openMobile ? "block" : "hidden"} lg:block`}>
-        <div className="bg-[#EDF8FC] border-t-2 border-[#0A6C8F] px-3.5 py-2.5 mb-3">
+      <div
+        className={`${openMobile ? "block" : "hidden"} lg:block bg-[#F2FAFE] border border-[#C6E5F5] p-4 rounded-[3px]`}
+      >
+        <div className="bg-[#DCF1FC] border-t-2 border-[#0A6C8F] px-3 py-2 mb-3 rounded-[2px]">
           <h2 className="font-serif text-[18px] font-semibold text-[#0A5A78] m-0">
             Autism: A to Z
           </h2>
@@ -51,11 +53,11 @@ export default function SidebarAtoZ({ items, currentSlug }: SidebarAtoZProps) {
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filter topics..."
-            className="w-full border-b border-[#CCCCCC] bg-transparent py-1.5 text-[13.5px] font-normal text-[#121212] placeholder:text-[#767676] focus:outline-none focus:border-[#121212]"
+            className="w-full border-b border-[#9CCBE2] bg-white/80 px-2.5 py-1.5 text-[13.5px] font-normal text-[#121212] placeholder:text-[#5B7C8D] focus:outline-none focus:border-[#0A6C8F]"
           />
         </div>
 
-        <ul className="list-none m-0 p-0 max-h-[420px] lg:max-h-[780px] overflow-y-auto divide-y divide-[#EFEFEF]">
+        <ul className="list-none m-0 p-0 max-h-[420px] lg:max-h-[780px] overflow-y-auto divide-y divide-[#D7ECF7]">
           {filteredItems.map((item, idx) => {
             const isPdf = item.href.toLowerCase().includes(".pdf");
             const isActive =

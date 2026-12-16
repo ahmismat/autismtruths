@@ -228,19 +228,19 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
                             {card.label}
                           </Link>
                         </h2>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12.5px] text-[#666666]">
-                          {card.slug === "youtube" ? (
-                            <span>4 playable video lectures</span>
-                          ) : card.resourceCount > 0 ? (
-                            <span>
-                              {card.resourceCount}{" "}
-                              {card.resourceCount === 1 ? "resource" : "articles & guides"}
-                            </span>
-                          ) : card.readMinutes > 0 ? (
-                            <span>{card.readMinutes} min read</span>
-                          ) : (
-                            <span>Direct guide</span>
-                          )}
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px]">
+                          <span
+                            style={{ backgroundColor: category.softBg, color: category.color }}
+                            className="inline-block px-2.5 py-0.5 rounded-[2px] font-semibold tracking-[0.02em]"
+                          >
+                            {card.slug === "youtube"
+                              ? "4 playable video lectures"
+                              : card.resourceCount > 0
+                                ? `${card.resourceCount} ${card.resourceCount === 1 ? "resource" : "articles & guides"}`
+                                : card.readMinutes > 0
+                                  ? `${card.readMinutes} min read`
+                                  : "Direct guide"}
+                          </span>
                         </div>
                       </div>
 

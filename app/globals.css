@@ -296,20 +296,27 @@ h4 {
   white-space: nowrap;
 }
 
+.at-content .at-res-badge-read {
+  border-color: #b7dcf0;
+  background-color: #ebf7fc;
+  color: #0a5a78 !important;
+}
+
 .at-content .at-res-badge-read:hover {
-  border-color: #121212;
-  background-color: #121212;
+  border-color: #0a6c8f;
+  background-color: #0a6c8f;
   color: #ffffff !important;
 }
 
 .at-content .at-res-badge-pdf {
-  border-color: #c8dce8;
-  color: #0a6c8f !important;
+  border-color: #f4cfa8;
+  background-color: #fff4e8;
+  color: #b84d0e !important;
 }
 
 .at-content .at-res-badge-pdf:hover {
-  border-color: #0a6c8f;
-  background-color: #0a6c8f;
+  border-color: #df772e;
+  background-color: #df772e;
   color: #ffffff !important;
 }
 
@@ -357,8 +364,8 @@ h4 {
 .at-content .at-figure {
   margin: 18px 0;
   padding: 8px;
-  background-color: var(--at-paper-warm);
-  border: 1px solid #e4e2da;
+  background-color: #f0f8fc;
+  border: 1px solid #c7e2f0;
   max-width: 340px;
   width: 100%;
 }
@@ -602,15 +609,16 @@ h4 {
   font-size: 12px !important;
   text-transform: uppercase;
   letter-spacing: 0.08em !important;
-  color: #666666 !important;
+  color: #0a6c8f !important;
+  font-weight: 600 !important;
   white-space: nowrap;
 }
 
 .at-content .at-hub-body {
   padding: 16px 20px 18px 20px;
   margin-bottom: 12px;
-  background-color: #faf9f5;
-  border-top: 1px solid #e5e5e5;
+  background-color: #f3fafe;
+  border-top: 1px solid #cde5f2;
 }
 
 .at-content .at-expand-p {

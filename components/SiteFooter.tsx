@@ -36,12 +36,19 @@ function ModernSocialIcon({ id }: { id: SocialLinkItem["id"] }) {
 
 export default function SiteFooter() {
   return (
-    <footer className="w-full bg-[#FAF9F5] border-t-[3px] border-double border-[#121212] mt-12">
+    <footer className="w-full bg-[#F0F8FD] border-t border-[#C4E2F2] mt-12">
+      <div className="h-[3px] w-full flex">
+        <div className="flex-1 bg-[#DF772E]" />
+        <div className="flex-1 bg-[#0A6C8F]" />
+        <div className="flex-1 bg-[#0E7C7B]" />
+        <div className="flex-1 bg-[#1F6B24]" />
+        <div className="flex-1 bg-[#A6006D]" />
+      </div>
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <AutismTruthsLogo compact />
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] font-normal text-[#363636]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] font-normal text-[#254556]">
             {USEFUL_LINKS.map((link) => (
               <a
                 key={link.label}
@@ -65,7 +72,7 @@ export default function SiteFooter() {
                   rel="noopener noreferrer"
                   title={s.label}
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-full border border-[#CCCCCC] text-[#121212] flex items-center justify-center hover:border-[#121212] hover:bg-[#121212] hover:text-white transition-colors"
+                  className="w-9 h-9 rounded-full bg-white border border-[#B8DCEF] text-[#0A5A78] flex items-center justify-center hover:border-[#0A6C8F] hover:bg-[#0A6C8F] hover:text-white transition-colors"
                 >
                   <ModernSocialIcon id={s.id} />
                 </a>
@@ -75,7 +82,7 @@ export default function SiteFooter() {
                   href={s.href}
                   title={s.label}
                   aria-label={s.label}
-                  className="w-9 h-9 rounded-full border border-[#CCCCCC] text-[#121212] flex items-center justify-center hover:border-[#121212] hover:bg-[#121212] hover:text-white transition-colors"
+                  className="w-9 h-9 rounded-full bg-white border border-[#B8DCEF] text-[#0A5A78] flex items-center justify-center hover:border-[#0A6C8F] hover:bg-[#0A6C8F] hover:text-white transition-colors"
                 >
                   <ModernSocialIcon id={s.id} />
                 </Link>
@@ -84,7 +91,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-[#E2E2E2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12.5px] font-normal text-[#666666]">
+        <div className="mt-6 pt-4 border-t border-[#CBE4F2] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12.5px] font-normal text-[#486B7D]">
           <span>
             Developmental Neurology Associates &bull; 2306 N Alexander Drive, Baytown, TX 77520
           </span>

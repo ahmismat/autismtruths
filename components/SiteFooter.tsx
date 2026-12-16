@@ -38,11 +38,11 @@ export default function SiteFooter() {
   return (
     <footer className="w-full bg-[#F0F8FD] border-t border-[#C4E2F2] mt-12">
       <div className="h-[3px] w-full flex">
-        <div className="flex-1 bg-[#DF772E]" />
-        <div className="flex-1 bg-[#0A6C8F]" />
-        <div className="flex-1 bg-[#0E7C7B]" />
-        <div className="flex-1 bg-[#1F6B24]" />
-        <div className="flex-1 bg-[#A6006D]" />
+        <div className="flex-1 bg-[#F07C24]" />
+        <div className="flex-1 bg-[#0086C9]" />
+        <div className="flex-1 bg-[#00A6A6]" />
+        <div className="flex-1 bg-[#2EA043]" />
+        <div className="flex-1 bg-[#E01E26]" />
       </div>
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 py-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">

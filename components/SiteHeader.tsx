@@ -140,13 +140,13 @@ export default function SiteHeader() {
         </div>
       )}
 
-      {/* Slim 3px 5-color puzzle accent line */}
+      {/* Slim 3px 5-color unified puzzle accent line */}
       <div className="h-[3px] w-full flex">
-        <div className="flex-1 bg-[#DF772E]" />
-        <div className="flex-1 bg-[#0A6C8F]" />
-        <div className="flex-1 bg-[#0E7C7B]" />
-        <div className="flex-1 bg-[#1F6B24]" />
-        <div className="flex-1 bg-[#A6006D]" />
+        <div className="flex-1 bg-[#F07C24]" />
+        <div className="flex-1 bg-[#0086C9]" />
+        <div className="flex-1 bg-[#00A6A6]" />
+        <div className="flex-1 bg-[#2EA043]" />
+        <div className="flex-1 bg-[#E01E26]" />
       </div>
 
       {/* Top Editorial Utility Row */}

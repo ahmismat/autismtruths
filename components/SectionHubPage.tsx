@@ -4,6 +4,15 @@ import SidebarAtoZ from "@/components/SidebarAtoZ";
 import { getPageBySlug, getSidebarItems } from "@/lib/content";
 import type { NavCategory } from "@/lib/navigation";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+function stripBasePath(href: string): string {
+  if (BASE_PATH && href.startsWith(BASE_PATH + "/")) {
+    return href.slice(BASE_PATH.length);
+  }
+  return href;
+}
+
 function extractPreviewLinks(html: string): { label: string; href: string; isPdf: boolean }[] {
   const results: { label: string; href: string; isPdf: boolean }[] = [];
   const seen = new Set<string>();
@@ -16,7 +25,8 @@ function extractPreviewLinks(html: string): { label: string; href: string; isPdf
   ];
   for (const m of expandMatches) {
     const label = m[1].trim();
-    const href = m[2].trim();
+    const rawHref = m[2].trim();
+    const href = stripBasePath(rawHref);
     if (label && href && !seen.has(href)) {
       seen.add(href);
       results.push({ label, href, isPdf: false });
@@ -29,11 +39,13 @@ function extractPreviewLinks(html: string): { label: string; href: string; isPdf
     ...html.matchAll(/<a href="([^"]+)"[^>]*class="at-res-title">([^<]+)<\/a>/gi),
   ];
   for (const m of rowMatches) {
-    const href = m[1].trim();
+    const rawHref = m[1].trim();
+    const isPdf = rawHref.toLowerCase().endsWith(".pdf");
+    const href = isPdf ? rawHref : stripBasePath(rawHref);
     const label = m[2].trim();
     if (label && href && !seen.has(href)) {
       seen.add(href);
-      results.push({ label, href, isPdf: href.toLowerCase().endsWith(".pdf") });
+      results.push({ label, href, isPdf });
     }
     if (results.length >= 3) return results;
   }

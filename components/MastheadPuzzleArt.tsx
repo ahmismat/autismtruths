@@ -19,7 +19,6 @@ interface Tile {
   filter: string;
 }
 
-// Connected LEFT mosaic using exact logo emblem PNGs (88px tall, rotated 90deg -> 56px x 58px tight connected grid!)
 const LEFT_TILES: Tile[] = [
   // Row 0
   { col: 0, row: 0, filter: FILTERS.orange },
@@ -43,12 +42,10 @@ const LEFT_TILES: Tile[] = [
   { col: 3, row: 2, filter: FILTERS.green },
 ];
 
-// Connected RIGHT mosaic using exact logo emblem PNGs (88px tall, rotated -90deg, flush to right edge!)
 const RIGHT_TILES: Tile[] = [
   // Row 0
-  { col: 1, row: 0, filter: FILTERS.green },
-  // (2,0) missing cutout
   { col: 0, row: 0, filter: FILTERS.crimson },
+  { col: 1, row: 0, filter: FILTERS.green },
 
   // Row 1
   { col: 0, row: 1, filter: FILTERS.blue },
@@ -66,8 +63,8 @@ const RIGHT_TILES: Tile[] = [
   { col: 5, row: 2, filter: FILTERS.blue },
 ];
 
-const DX = 56; // exact tight horizontal interlocking step for 88px tall rotated logo emblem
-const DY = 56; // exact tight vertical connection step filling top-to-bottom of masthead
+const DX = 56;
+const DY = 56;
 
 export default function MastheadPuzzleArt() {
   const src = `${BASE_PATH}/assets/images/autismtruths-emblem-hd.png`;
@@ -78,106 +75,102 @@ export default function MastheadPuzzleArt() {
       className="absolute inset-0 overflow-hidden pointer-events-none select-none"
     >
       {/* Left wing — flush to left, top, and bottom borders */}
-      <div className="absolute left-0 top-0 bottom-0">
-        {LEFT_TILES.map((t) => (
-          <img
-            key={`L-${t.col}-${t.row}`}
-            src={src}
-            alt=""
-            loading="eager"
-            style={{
-              left: `${-10 + t.col * DX}px`,
-              top: `${-14 + t.row * DY}px`,
-              transform: "rotate(90deg)",
-              filter: t.filter,
-            }}
-            className="absolute h-[88px] w-auto object-contain"
-          />
-        ))}
+      {LEFT_TILES.map((t) => (
+        <img
+          key={`L-${t.col}-${t.row}`}
+          src={src}
+          alt=""
+          loading="eager"
+          style={{
+            left: `${-6 + t.col * DX}px`,
+            top: `${-12 + t.row * DY}px`,
+            transform: "rotate(90deg)",
+            filter: t.filter,
+          }}
+          className="absolute w-[68px] h-[88px] max-w-none object-contain"
+        />
+      ))}
 
-        {/* Cleanly separated loose pieces drifting inward on the left */}
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          style={{
-            left: "346px",
-            top: "4px",
-            transform: "rotate(106deg) scale(0.9)",
-            filter: FILTERS.blue,
-          }}
-          className="absolute h-[88px] w-auto object-contain"
-        />
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          style={{
-            left: "294px",
-            top: "88px",
-            transform: "rotate(74deg) scale(0.88)",
-            filter: FILTERS.orange,
-          }}
-          className="absolute h-[88px] w-auto object-contain"
-        />
-      </div>
+      {/* Cleanly separated loose pieces drifting inward on the left */}
+      <img
+        src={src}
+        alt=""
+        loading="eager"
+        style={{
+          left: "354px",
+          top: "4px",
+          transform: "rotate(106deg) scale(0.9)",
+          filter: FILTERS.blue,
+        }}
+        className="absolute w-[68px] h-[88px] max-w-none object-contain"
+      />
+      <img
+        src={src}
+        alt=""
+        loading="eager"
+        style={{
+          left: "298px",
+          top: "86px",
+          transform: "rotate(74deg) scale(0.88)",
+          filter: FILTERS.orange,
+        }}
+        className="absolute w-[68px] h-[88px] max-w-none object-contain"
+      />
 
       {/* Right wing — flush to right, top, and bottom borders */}
-      <div className="absolute right-0 top-0 bottom-0">
-        {RIGHT_TILES.map((t) => (
-          <img
-            key={`R-${t.col}-${t.row}`}
-            src={src}
-            alt=""
-            loading="eager"
-            style={{
-              right: `${-10 + t.col * DX}px`,
-              top: `${-14 + t.row * DY}px`,
-              transform: "rotate(-90deg)",
-              filter: t.filter,
-            }}
-            className="absolute h-[88px] w-auto object-contain"
-          />
-        ))}
+      {RIGHT_TILES.map((t) => (
+        <img
+          key={`R-${t.col}-${t.row}`}
+          src={src}
+          alt=""
+          loading="eager"
+          style={{
+            right: `${-6 + t.col * DX}px`,
+            top: `${-12 + t.row * DY}px`,
+            transform: "rotate(-90deg)",
+            filter: t.filter,
+          }}
+          className="absolute w-[68px] h-[88px] max-w-none object-contain"
+        />
+      ))}
 
-        {/* Cleanly separated loose pieces drifting inward on the right */}
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          style={{
-            right: "184px",
-            top: "-2px",
-            transform: "rotate(-106deg) scale(0.9)",
-            filter: FILTERS.sky,
-          }}
-          className="absolute h-[88px] w-auto object-contain"
-        />
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          style={{
-            right: "312px",
-            top: "12px",
-            transform: "rotate(-74deg) scale(0.88)",
-            filter: FILTERS.green,
-          }}
-          className="absolute h-[88px] w-auto object-contain"
-        />
-        <img
-          src={src}
-          alt=""
-          loading="eager"
-          style={{
-            right: "360px",
-            top: "84px",
-            transform: "rotate(-100deg) scale(0.85)",
-            filter: FILTERS.crimson,
-          }}
-          className="absolute h-[88px] w-auto object-contain"
-        />
-      </div>
+      {/* Cleanly separated loose pieces drifting inward on the right */}
+      <img
+        src={src}
+        alt=""
+        loading="eager"
+        style={{
+          right: "184px",
+          top: "-2px",
+          transform: "rotate(-106deg) scale(0.9)",
+          filter: FILTERS.sky,
+        }}
+        className="absolute w-[68px] h-[88px] max-w-none object-contain"
+      />
+      <img
+        src={src}
+        alt=""
+        loading="eager"
+        style={{
+          right: "312px",
+          top: "12px",
+          transform: "rotate(-74deg) scale(0.88)",
+          filter: FILTERS.green,
+        }}
+        className="absolute w-[68px] h-[88px] max-w-none object-contain"
+      />
+      <img
+        src={src}
+        alt=""
+        loading="eager"
+        style={{
+          right: "366px",
+          top: "82px",
+          transform: "rotate(-100deg) scale(0.85)",
+          filter: FILTERS.crimson,
+        }}
+        className="absolute w-[68px] h-[88px] max-w-none object-contain"
+      />
     </div>
   );
 }

@@ -19,9 +19,7 @@ const GRADIENTS: Record<
 /**
  * Generates one mathematically symmetric jigsaw edge from (x1, y1) to (x2, y2).
  * `dir`: +1 = outward tab (to the left of travel vector), -1 = inward socket, 0 = flat.
- * Because the Bézier control points are symmetric under t -> 1 - t, two neighboring
- * tiles sharing an edge with opposite `dir` interlock with 0.00px gap and 0.00px overlap.
- * Proportions match the chunky rounded-knob profile of `autismtruths-emblem-hd.png`.
+ * Two adjacent tiles sharing an edge with opposite `dir` interlock with 0.00px gap.
  */
 function edgePath(
   x1: number,
@@ -36,22 +34,21 @@ function edgePath(
 
   const dx = x2 - x1;
   const dy = y2 - y1;
-  // Unit normal pointing outward (left of travel direction in SVG y-down coords: (dy, -dx))
   const nx = dy * dir;
   const ny = -dx * dir;
 
   const pt = (t: number, n: number) =>
     `${(x1 + dx * t + nx * n).toFixed(2)} ${(y1 + dy * t + ny * n).toFixed(2)}`;
 
-  // Classic plump rounded-knob jigsaw silhouette matching autismtruths-emblem-hd.png:
-  // shoulder -> pinched neck -> wide circular head -> pinched neck -> shoulder
+  // Sleek, authentic classic die-cut jigsaw profile:
+  // smooth shoulder sweep -> clean balanced neck -> crisp circular round tab
   return [
-    `C ${pt(0.18, -0.015)}, ${pt(0.32, -0.02)}, ${pt(0.38, 0.02)}`,
-    `C ${pt(0.43, 0.055)}, ${pt(0.41, 0.11)}, ${pt(0.37, 0.165)}`,
-    `C ${pt(0.33, 0.225)}, ${pt(0.38, 0.29)}, ${pt(0.5, 0.29)}`,
-    `C ${pt(0.62, 0.29)}, ${pt(0.67, 0.225)}, ${pt(0.63, 0.165)}`,
-    `C ${pt(0.59, 0.11)}, ${pt(0.57, 0.055)}, ${pt(0.62, 0.02)}`,
-    `C ${pt(0.68, -0.02)}, ${pt(0.82, -0.015)}, ${pt(1.0, 0.0)}`,
+    `C ${pt(0.22, -0.015)}, ${pt(0.35, -0.025)}, ${pt(0.4, 0.02)}`,
+    `C ${pt(0.43, 0.05)}, ${pt(0.39, 0.095)}, ${pt(0.37, 0.145)}`,
+    `C ${pt(0.35, 0.205)}, ${pt(0.405, 0.255)}, ${pt(0.5, 0.255)}`,
+    `C ${pt(0.595, 0.255)}, ${pt(0.65, 0.205)}, ${pt(0.63, 0.145)}`,
+    `C ${pt(0.61, 0.095)}, ${pt(0.57, 0.05)}, ${pt(0.6, 0.02)}`,
+    `C ${pt(0.65, -0.025)}, ${pt(0.78, -0.015)}, ${pt(1.0, 0.0)}`,
   ].join(" ");
 }
 
@@ -80,127 +77,116 @@ interface TileSpec {
   color: ColorKey;
 }
 
-// 19 fully 4-connected tiles per wing (Row 0: 6, Row 1: 7, Row 2: 6)
-// Every single tile interlocks flush with all of its neighbors — zero disconnected pieces.
-// Adjacent colors are strictly distinct so every interlocking tab/socket reads crisply.
+// Lighter, organic, asymmetric LEFT cluster (11 connected pieces — no rigid symmetry)
+// Row 0: 4 pieces | Row 1: 5 pieces | Row 2: 2 pieces
 const LEFT_GRID: TileSpec[] = [
-  // Row 0 (cols 0..5)
+  // Row 0
   { row: 0, col: 0, color: "orange" },
   { row: 0, col: 1, color: "sky" },
-  { row: 0, col: 2, color: "blue" },
-  { row: 0, col: 3, color: "teal" },
-  { row: 0, col: 4, color: "amber" },
-  { row: 0, col: 5, color: "green" },
-  // Row 1 (cols 0..6 — extends 1 piece further inward for graceful tapered inner edge)
+  { row: 0, col: 2, color: "green" },
+  { row: 0, col: 3, color: "amber" },
+  // Row 1
   { row: 1, col: 0, color: "blue" },
-  { row: 1, col: 1, color: "green" },
-  { row: 1, col: 2, color: "crimson" },
+  { row: 1, col: 1, color: "crimson" },
+  { row: 1, col: 2, color: "teal" },
   { row: 1, col: 3, color: "orange" },
-  { row: 1, col: 4, color: "sky" },
-  { row: 1, col: 5, color: "teal" },
-  { row: 1, col: 6, color: "blue" },
-  // Row 2 (cols 0..5)
+  { row: 1, col: 4, color: "blue" },
+  // Row 2
   { row: 2, col: 0, color: "teal" },
   { row: 2, col: 1, color: "amber" },
-  { row: 2, col: 2, color: "green" },
-  { row: 2, col: 3, color: "blue" },
-  { row: 2, col: 4, color: "crimson" },
-  { row: 2, col: 5, color: "orange" },
 ];
 
-// Exact structural mirror for the Right wing with balanced distinct adjacent colors
+// Intentionally DIFFERENT, uncoordinated organic RIGHT cluster (12 connected pieces)
+// Row 0: 4 pieces | Row 1: 3 pieces (inward notch!) | Row 2: 5 pieces
 const RIGHT_GRID: TileSpec[] = [
-  // Row 0 (cols 0..5 from right edge inward)
-  { row: 0, col: 0, color: "crimson" },
-  { row: 0, col: 1, color: "green" },
-  { row: 0, col: 2, color: "sky" },
-  { row: 0, col: 3, color: "amber" },
-  { row: 0, col: 4, color: "blue" },
-  { row: 0, col: 5, color: "orange" },
-  // Row 1 (cols 0..6 from right edge inward)
-  { row: 1, col: 0, color: "blue" },
-  { row: 1, col: 1, color: "orange" },
-  { row: 1, col: 2, color: "teal" },
-  { row: 1, col: 3, color: "green" },
-  { row: 1, col: 4, color: "crimson" },
-  { row: 1, col: 5, color: "sky" },
-  { row: 1, col: 6, color: "teal" },
-  // Row 2 (cols 0..5 from right edge inward)
-  { row: 2, col: 0, color: "amber" },
-  { row: 2, col: 1, color: "teal" },
-  { row: 2, col: 2, color: "blue" },
-  { row: 2, col: 3, color: "sky" },
+  // Row 0 (cols counted inward from right screen edge)
+  { row: 0, col: 0, color: "teal" },
+  { row: 0, col: 1, color: "amber" },
+  { row: 0, col: 2, color: "blue" },
+  { row: 0, col: 3, color: "crimson" },
+  // Row 1 (steps back for an organic puzzle-in-progress notch)
+  { row: 1, col: 0, color: "orange" },
+  { row: 1, col: 1, color: "green" },
+  { row: 1, col: 2, color: "sky" },
+  // Row 2 (extends playfully further inward along the bottom)
+  { row: 2, col: 0, color: "blue" },
+  { row: 2, col: 1, color: "crimson" },
+  { row: 2, col: 2, color: "amber" },
+  { row: 2, col: 3, color: "teal" },
   { row: 2, col: 4, color: "green" },
-  { row: 2, col: 5, color: "crimson" },
 ];
 
-const S = 60; // Tile size in SVG units (3 rows = 180px)
-const X0 = -6; // Bleed slightly past outer screen edge
-const Y0 = -6; // Bleed slightly past top/bottom fade
+const S = 60;
+const X0 = -6;
+const Y0 = -6;
 
-// Shared vertical seam signs between (row, col) and (row, col+1):
-// +1 => right edge of (row, col) has outward tab; left edge of (row, col+1) has matching socket.
-const RIGHT_EDGE_SIGN: Record<string, -1 | 1> = {
-  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1, "0,4": 1, "0,5": 1,
-  "1,0": -1, "1,1": 1, "1,2": -1, "1,3": 1, "1,4": -1, "1,5": 1, "1,6": 1,
-  "2,0": 1, "2,1": -1, "2,2": 1, "2,3": -1, "2,4": 1, "2,5": 1,
+// Independent irregular edge-sign maps so Left and Right feel organic & uncoordinated
+const LEFT_RIGHT_EDGES: Record<string, -1 | 1> = {
+  "0,0": 1, "0,1": 1, "0,2": -1, "0,3": 1,
+  "1,0": -1, "1,1": 1, "1,2": 1, "1,3": -1, "1,4": 1,
+  "2,0": 1, "2,1": -1,
 };
 
-// Shared horizontal seam signs between (row, col) and (row+1, col):
-// +1 => bottom edge of (row, col) has outward tab; top edge of (row+1, col) has matching socket.
-const BOTTOM_EDGE_SIGN: Record<string, -1 | 1> = {
-  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1, "0,4": 1, "0,5": -1,
-  "1,0": -1, "1,1": 1, "1,2": -1, "1,3": 1, "1,4": -1, "1,5": 1, "1,6": -1,
+const LEFT_BOTTOM_EDGES: Record<string, -1 | 1> = {
+  "0,0": -1, "0,1": 1, "0,2": -1, "0,3": 1,
+  "1,0": 1, "1,1": -1, "1,2": 1, "1,3": -1, "1,4": 1,
 };
 
-function getTileEdges(row: number, col: number): {
-  top: -1 | 0 | 1;
-  right: -1 | 0 | 1;
-  bottom: -1 | 0 | 1;
-  left: -1 | 0 | 1;
-} {
-  // Top edge: opposite of neighbor above's bottom edge; exposed top edges get gentle alternating tabs/sockets
-  let top: -1 | 0 | 1;
-  if (row === 0) {
-    top = 0; // clipped cleanly at top fade
-  } else if (row === 1 && col === 6) {
-    top = 1; // exposed top of the protruding center-row piece
-  } else {
-    top = (-(BOTTOM_EDGE_SIGN[`${row - 1},${col}`] ?? 1)) as -1 | 1;
-  }
+const RIGHT_RIGHT_EDGES: Record<string, -1 | 1> = {
+  "0,0": -1, "0,1": 1, "0,2": 1, "0,3": -1,
+  "1,0": 1, "1,1": -1, "1,2": 1,
+  "2,0": -1, "2,1": 1, "2,2": -1, "2,3": 1, "2,4": 1,
+};
 
-  // Bottom edge
-  let bottom: -1 | 0 | 1;
-  if (row === 2) {
-    bottom = 0; // clipped cleanly at bottom fade
-  } else if (row === 1 && col === 6) {
-    bottom = -1; // exposed bottom of the protruding center-row piece
-  } else {
-    bottom = BOTTOM_EDGE_SIGN[`${row},${col}`] ?? 1;
-  }
+const RIGHT_BOTTOM_EDGES: Record<string, -1 | 1> = {
+  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1,
+  "1,0": -1, "1,1": 1, "1,2": -1,
+};
 
-  // Left edge: opposite of neighbor to the left's right edge
-  const left: -1 | 0 | 1 =
-    col === 0 ? 0 : ((-(RIGHT_EDGE_SIGN[`${row},${col - 1}`] ?? 1)) as -1 | 1);
+function renderWingPaths(
+  grid: TileSpec[],
+  rightMap: Record<string, -1 | 1>,
+  bottomMap: Record<string, -1 | 1>
+) {
+  const present = new Set(grid.map((t) => `${t.row},${t.col}`));
 
-  // Right edge
-  const right: -1 | 0 | 1 = RIGHT_EDGE_SIGN[`${row},${col}`] ?? 1;
-
-  return { top, right, bottom, left };
-}
-
-function renderWingPaths(grid: TileSpec[]) {
   return grid.map((tile) => {
-    const x = X0 + tile.col * S;
-    const y = Y0 + tile.row * S;
-    const { top, right, bottom, left } = getTileEdges(tile.row, tile.col);
+    const { row, col } = tile;
+    const x = X0 + col * S;
+    const y = Y0 + row * S;
+
+    // Top edge: match neighbor above if present, flat at top screen bleed, otherwise organic tab/socket
+    let top: -1 | 0 | 1;
+    if (row === 0) {
+      top = 0;
+    } else if (present.has(`${row - 1},${col}`)) {
+      top = (-(bottomMap[`${row - 1},${col}`] ?? 1)) as -1 | 1;
+    } else {
+      top = (row + col) % 2 === 0 ? 1 : -1;
+    }
+
+    // Bottom edge: flat at bottom screen bleed, otherwise use bottomMap (shared with neighbor below if present)
+    let bottom: -1 | 0 | 1;
+    if (row === 2) {
+      bottom = 0;
+    } else {
+      bottom = bottomMap[`${row},${col}`] ?? ((row + col) % 2 === 0 ? -1 : 1);
+    }
+
+    // Left edge: flat at outer screen edge, otherwise opposite of neighbor to the left
+    const left: -1 | 0 | 1 =
+      col === 0 ? 0 : ((-(rightMap[`${row},${col - 1}`] ?? 1)) as -1 | 1);
+
+    // Right edge: use rightMap (shared with neighbor to the right if present, or open inner edge)
+    const right: -1 | 0 | 1 = rightMap[`${row},${col}`] ?? 1;
+
     const d = buildTilePath(x, y, S, top, right, bottom, left);
     return { ...tile, d };
   });
 }
 
-const LEFT_PATHS = renderWingPaths(LEFT_GRID);
-const RIGHT_PATHS = renderWingPaths(RIGHT_GRID);
+const LEFT_PATHS = renderWingPaths(LEFT_GRID, LEFT_RIGHT_EDGES, LEFT_BOTTOM_EDGES);
+const RIGHT_PATHS = renderWingPaths(RIGHT_GRID, RIGHT_RIGHT_EDGES, RIGHT_BOTTOM_EDGES);
 
 function PuzzleDefs({ prefix }: { prefix: string }) {
   return (
@@ -243,14 +229,13 @@ export default function MastheadPuzzleArt() {
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none select-none"
     >
-      {/* Left wing — 19 seamlessly interlocked glossy white-bordered puzzle pieces */}
+      {/* Left wing — lighter, asymmetric 11-piece interlocked puzzle cluster */}
       <svg
-        viewBox="0 0 445 168"
+        viewBox="0 0 385 168"
         preserveAspectRatio="xMinYMid slice"
-        className="absolute left-0 top-0 h-full w-[34vw] max-w-[445px] min-w-[210px]"
+        className="absolute left-0 top-0 h-full w-[30vw] max-w-[385px] min-w-[190px]"
       >
         <PuzzleDefs prefix="at-puz-l" />
-        {/* Outer cool-white sticker rim + soft drop shadow behind the entire connected wing */}
         <g filter="url(#at-puz-l-shadow)">
           {LEFT_PATHS.map((tile) => (
             <path
@@ -258,12 +243,11 @@ export default function MastheadPuzzleArt() {
               d={tile.d}
               fill="#FFFFFF"
               stroke="#FFFFFF"
-              strokeWidth="5.5"
+              strokeWidth="4.6"
               strokeLinejoin="round"
             />
           ))}
         </g>
-        {/* Glossy 3D pillow-shaded interlocked tiles with crisp white seams */}
         <g>
           {LEFT_PATHS.map((tile) => (
             <path
@@ -271,21 +255,21 @@ export default function MastheadPuzzleArt() {
               d={tile.d}
               fill={`url(#at-puz-l-${tile.color})`}
               stroke="#FFFFFF"
-              strokeWidth="2.6"
+              strokeWidth="2.2"
               strokeLinejoin="round"
             />
           ))}
         </g>
       </svg>
 
-      {/* Right wing — exact symmetrical mirror of 19 seamlessly interlocked pieces */}
+      {/* Right wing — lighter, independently shaped 12-piece interlocked cluster */}
       <svg
-        viewBox="0 0 445 168"
+        viewBox="0 0 385 168"
         preserveAspectRatio="xMaxYMid slice"
-        className="absolute right-0 top-0 h-full w-[34vw] max-w-[445px] min-w-[210px]"
+        className="absolute right-0 top-0 h-full w-[30vw] max-w-[385px] min-w-[190px]"
       >
         <PuzzleDefs prefix="at-puz-r" />
-        <g transform="translate(445 0) scale(-1 1)">
+        <g transform="translate(385 0) scale(-1 1)">
           <g filter="url(#at-puz-r-shadow)">
             {RIGHT_PATHS.map((tile) => (
               <path
@@ -293,7 +277,7 @@ export default function MastheadPuzzleArt() {
                 d={tile.d}
                 fill="#FFFFFF"
                 stroke="#FFFFFF"
-                strokeWidth="5.5"
+                strokeWidth="4.6"
                 strokeLinejoin="round"
               />
             ))}
@@ -305,7 +289,7 @@ export default function MastheadPuzzleArt() {
                 d={tile.d}
                 fill={`url(#at-puz-r-${tile.color})`}
                 stroke="#FFFFFF"
-                strokeWidth="2.6"
+                strokeWidth="2.2"
                 strokeLinejoin="round"
               />
             ))}

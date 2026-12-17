@@ -19,7 +19,6 @@ const GRADIENTS: Record<
 /**
  * Generates one mathematically symmetric jigsaw edge from (x1, y1) to (x2, y2).
  * `dir`: +1 = outward tab (to the left of travel vector), -1 = inward socket, 0 = flat.
- * Two adjacent tiles sharing an edge with opposite `dir` interlock with 0.00px gap.
  */
 function edgePath(
   x1: number,
@@ -40,8 +39,7 @@ function edgePath(
   const pt = (t: number, n: number) =>
     `${(x1 + dx * t + nx * n).toFixed(2)} ${(y1 + dy * t + ny * n).toFixed(2)}`;
 
-  // Sleek, authentic classic die-cut jigsaw profile:
-  // smooth shoulder sweep -> clean balanced neck -> crisp circular round tab
+  // Sleek, authentic classic die-cut jigsaw profile
   return [
     `C ${pt(0.22, -0.015)}, ${pt(0.35, -0.025)}, ${pt(0.4, 0.02)}`,
     `C ${pt(0.43, 0.05)}, ${pt(0.39, 0.095)}, ${pt(0.37, 0.145)}`,
@@ -77,14 +75,25 @@ interface TileSpec {
   color: ColorKey;
 }
 
-// Lighter, organic, asymmetric LEFT cluster (11 connected pieces — no rigid symmetry)
-// Row 0: 4 pieces | Row 1: 5 pieces | Row 2: 2 pieces
+interface FloatingPieceSpec {
+  id: string;
+  cx: number;
+  cy: number;
+  rotate: number;
+  scale: number;
+  color: ColorKey;
+  edges: [-1 | 1, -1 | 1, -1 | 1, -1 | 1]; // top, right, bottom, left
+}
+
+// Fuller yet still asymmetric LEFT connected cluster (13 pieces)
+// Row 0: 5 pieces | Row 1: 5 pieces | Row 2: 3 pieces
 const LEFT_GRID: TileSpec[] = [
   // Row 0
   { row: 0, col: 0, color: "orange" },
   { row: 0, col: 1, color: "sky" },
   { row: 0, col: 2, color: "green" },
   { row: 0, col: 3, color: "amber" },
+  { row: 0, col: 4, color: "teal" },
   // Row 1
   { row: 1, col: 0, color: "blue" },
   { row: 1, col: 1, color: "crimson" },
@@ -94,21 +103,31 @@ const LEFT_GRID: TileSpec[] = [
   // Row 2
   { row: 2, col: 0, color: "teal" },
   { row: 2, col: 1, color: "amber" },
+  { row: 2, col: 2, color: "green" },
 ];
 
-// Intentionally DIFFERENT, uncoordinated organic RIGHT cluster (12 connected pieces)
-// Row 0: 4 pieces | Row 1: 3 pieces (inward notch!) | Row 2: 5 pieces
+// Playful flying pieces drifting organically off the LEFT wing
+const LEFT_FLOATING: FloatingPieceSpec[] = [
+  { id: "lf-1", cx: 242, cy: 138, rotate: -19, scale: 0.84, color: "crimson", edges: [1, -1, 1, -1] },
+  { id: "lf-2", cx: 344, cy: 36, rotate: 22, scale: 0.78, color: "orange", edges: [1, 1, -1, -1] },
+  { id: "lf-3", cx: 368, cy: 102, rotate: -14, scale: 0.82, color: "sky", edges: [-1, 1, -1, 1] },
+  { id: "lf-4", cx: 422, cy: 56, rotate: 28, scale: 0.68, color: "green", edges: [1, -1, -1, 1] },
+];
+
+// Independently shaped, uncoordinated RIGHT connected cluster (13 pieces)
+// Row 0: 5 pieces | Row 1: 3 pieces (playful notch!) | Row 2: 5 pieces
 const RIGHT_GRID: TileSpec[] = [
-  // Row 0 (cols counted inward from right screen edge)
+  // Row 0 (cols counted inward from right edge)
   { row: 0, col: 0, color: "teal" },
   { row: 0, col: 1, color: "amber" },
   { row: 0, col: 2, color: "blue" },
   { row: 0, col: 3, color: "crimson" },
-  // Row 1 (steps back for an organic puzzle-in-progress notch)
+  { row: 0, col: 4, color: "sky" },
+  // Row 1 (inward notch where a piece pops out)
   { row: 1, col: 0, color: "orange" },
   { row: 1, col: 1, color: "green" },
   { row: 1, col: 2, color: "sky" },
-  // Row 2 (extends playfully further inward along the bottom)
+  // Row 2
   { row: 2, col: 0, color: "blue" },
   { row: 2, col: 1, color: "crimson" },
   { row: 2, col: 2, color: "amber" },
@@ -116,30 +135,37 @@ const RIGHT_GRID: TileSpec[] = [
   { row: 2, col: 4, color: "green" },
 ];
 
+// Playful flying pieces drifting organically off the RIGHT wing (non-mirrored!)
+const RIGHT_FLOATING: FloatingPieceSpec[] = [
+  { id: "rf-1", cx: 234, cy: 84, rotate: 16, scale: 0.85, color: "orange", edges: [1, -1, 1, -1] },
+  { id: "rf-2", cx: 348, cy: 48, rotate: -23, scale: 0.78, color: "blue", edges: [-1, 1, 1, -1] },
+  { id: "rf-3", cx: 360, cy: 122, rotate: 20, scale: 0.8, color: "crimson", edges: [1, 1, -1, -1] },
+  { id: "rf-4", cx: 416, cy: 82, rotate: -13, scale: 0.68, color: "amber", edges: [1, -1, -1, 1] },
+];
+
 const S = 60;
 const X0 = -6;
 const Y0 = -6;
 
-// Independent irregular edge-sign maps so Left and Right feel organic & uncoordinated
 const LEFT_RIGHT_EDGES: Record<string, -1 | 1> = {
-  "0,0": 1, "0,1": 1, "0,2": -1, "0,3": 1,
+  "0,0": 1, "0,1": 1, "0,2": -1, "0,3": 1, "0,4": -1,
   "1,0": -1, "1,1": 1, "1,2": 1, "1,3": -1, "1,4": 1,
-  "2,0": 1, "2,1": -1,
+  "2,0": 1, "2,1": -1, "2,2": 1,
 };
 
 const LEFT_BOTTOM_EDGES: Record<string, -1 | 1> = {
-  "0,0": -1, "0,1": 1, "0,2": -1, "0,3": 1,
+  "0,0": -1, "0,1": 1, "0,2": -1, "0,3": 1, "0,4": -1,
   "1,0": 1, "1,1": -1, "1,2": 1, "1,3": -1, "1,4": 1,
 };
 
 const RIGHT_RIGHT_EDGES: Record<string, -1 | 1> = {
-  "0,0": -1, "0,1": 1, "0,2": 1, "0,3": -1,
+  "0,0": -1, "0,1": 1, "0,2": 1, "0,3": -1, "0,4": 1,
   "1,0": 1, "1,1": -1, "1,2": 1,
-  "2,0": -1, "2,1": 1, "2,2": -1, "2,3": 1, "2,4": 1,
+  "2,0": -1, "2,1": 1, "2,2": -1, "2,3": 1, "2,4": -1,
 };
 
 const RIGHT_BOTTOM_EDGES: Record<string, -1 | 1> = {
-  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1,
+  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1, "0,4": 1,
   "1,0": -1, "1,1": 1, "1,2": -1,
 };
 
@@ -155,7 +181,6 @@ function renderWingPaths(
     const x = X0 + col * S;
     const y = Y0 + row * S;
 
-    // Top edge: match neighbor above if present, flat at top screen bleed, otherwise organic tab/socket
     let top: -1 | 0 | 1;
     if (row === 0) {
       top = 0;
@@ -165,7 +190,6 @@ function renderWingPaths(
       top = (row + col) % 2 === 0 ? 1 : -1;
     }
 
-    // Bottom edge: flat at bottom screen bleed, otherwise use bottomMap (shared with neighbor below if present)
     let bottom: -1 | 0 | 1;
     if (row === 2) {
       bottom = 0;
@@ -173,11 +197,9 @@ function renderWingPaths(
       bottom = bottomMap[`${row},${col}`] ?? ((row + col) % 2 === 0 ? -1 : 1);
     }
 
-    // Left edge: flat at outer screen edge, otherwise opposite of neighbor to the left
     const left: -1 | 0 | 1 =
       col === 0 ? 0 : ((-(rightMap[`${row},${col - 1}`] ?? 1)) as -1 | 1);
 
-    // Right edge: use rightMap (shared with neighbor to the right if present, or open inner edge)
     const right: -1 | 0 | 1 = rightMap[`${row},${col}`] ?? 1;
 
     const d = buildTilePath(x, y, S, top, right, bottom, left);
@@ -185,8 +207,18 @@ function renderWingPaths(
   });
 }
 
+function renderFloatingPaths(pieces: FloatingPieceSpec[]) {
+  return pieces.map((p) => {
+    const [top, right, bottom, left] = p.edges;
+    const d = buildTilePath(-S / 2, -S / 2, S, top, right, bottom, left);
+    return { ...p, d };
+  });
+}
+
 const LEFT_PATHS = renderWingPaths(LEFT_GRID, LEFT_RIGHT_EDGES, LEFT_BOTTOM_EDGES);
 const RIGHT_PATHS = renderWingPaths(RIGHT_GRID, RIGHT_RIGHT_EDGES, RIGHT_BOTTOM_EDGES);
+const LEFT_FLOAT_PATHS = renderFloatingPaths(LEFT_FLOATING);
+const RIGHT_FLOAT_PATHS = renderFloatingPaths(RIGHT_FLOATING);
 
 function PuzzleDefs({ prefix }: { prefix: string }) {
   return (
@@ -210,7 +242,7 @@ function PuzzleDefs({ prefix }: { prefix: string }) {
         );
       })}
       {/* Soft 3D sticker shadow matching autismtruths-emblem-hd.png */}
-      <filter id={`${prefix}-shadow`} x="-8%" y="-8%" width="120%" height="120%">
+      <filter id={`${prefix}-shadow`} x="-14%" y="-14%" width="132%" height="132%">
         <feDropShadow
           dx="0"
           dy="2.5"
@@ -229,13 +261,14 @@ export default function MastheadPuzzleArt() {
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none select-none"
     >
-      {/* Left wing — lighter, asymmetric 11-piece interlocked puzzle cluster */}
+      {/* Left wing — 13-piece interlocked cluster + 4 flying pieces */}
       <svg
-        viewBox="0 0 385 168"
+        viewBox="0 0 465 168"
         preserveAspectRatio="xMinYMid slice"
-        className="absolute left-0 top-0 h-full w-[30vw] max-w-[385px] min-w-[190px]"
+        className="absolute left-0 top-0 h-full w-[35vw] max-w-[465px] min-w-[200px]"
       >
         <PuzzleDefs prefix="at-puz-l" />
+        {/* Connected cluster outer sticker rim + shadow */}
         <g filter="url(#at-puz-l-shadow)">
           {LEFT_PATHS.map((tile) => (
             <path
@@ -248,6 +281,7 @@ export default function MastheadPuzzleArt() {
             />
           ))}
         </g>
+        {/* Connected cluster glossy tiles */}
         <g>
           {LEFT_PATHS.map((tile) => (
             <path
@@ -260,16 +294,32 @@ export default function MastheadPuzzleArt() {
             />
           ))}
         </g>
+        {/* Playful flying pieces drifting inward */}
+        {LEFT_FLOAT_PATHS.map((p) => (
+          <g
+            key={p.id}
+            transform={`translate(${p.cx} ${p.cy}) rotate(${p.rotate}) scale(${p.scale})`}
+            filter="url(#at-puz-l-shadow)"
+          >
+            <path
+              d={p.d}
+              fill={`url(#at-puz-l-${p.color})`}
+              stroke="#FFFFFF"
+              strokeWidth="3.2"
+              strokeLinejoin="round"
+            />
+          </g>
+        ))}
       </svg>
 
-      {/* Right wing — lighter, independently shaped 12-piece interlocked cluster */}
+      {/* Right wing — independently shaped 13-piece cluster + 4 flying pieces */}
       <svg
-        viewBox="0 0 385 168"
+        viewBox="0 0 465 168"
         preserveAspectRatio="xMaxYMid slice"
-        className="absolute right-0 top-0 h-full w-[30vw] max-w-[385px] min-w-[190px]"
+        className="absolute right-0 top-0 h-full w-[35vw] max-w-[465px] min-w-[200px]"
       >
         <PuzzleDefs prefix="at-puz-r" />
-        <g transform="translate(385 0) scale(-1 1)">
+        <g transform="translate(465 0) scale(-1 1)">
           <g filter="url(#at-puz-r-shadow)">
             {RIGHT_PATHS.map((tile) => (
               <path
@@ -294,6 +344,21 @@ export default function MastheadPuzzleArt() {
               />
             ))}
           </g>
+          {RIGHT_FLOAT_PATHS.map((p) => (
+            <g
+              key={p.id}
+              transform={`translate(${p.cx} ${p.cy}) rotate(${p.rotate}) scale(${p.scale})`}
+              filter="url(#at-puz-r-shadow)"
+            >
+              <path
+                d={p.d}
+                fill={`url(#at-puz-r-${p.color})`}
+                stroke="#FFFFFF"
+                strokeWidth="3.2"
+                strokeLinejoin="round"
+              />
+            </g>
+          ))}
         </g>
       </svg>
     </div>

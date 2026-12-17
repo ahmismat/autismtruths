@@ -173,8 +173,8 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
     <div className="w-full bg-white">
       {/* Crisp Colorful Section Header honoring the original Autism Truths palette */}
       <div
-        style={{ backgroundColor: category.softBg, borderTopColor: category.color }}
-        className="w-full border-t-2 border-b border-[#E2E2E2]"
+        style={{ backgroundColor: category.softBg }}
+        className="w-full"
       >
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-4">
           <div className="flex flex-wrap items-center gap-3 text-[12px] tracking-[0.06em] text-[#666666] mb-1.5">
@@ -193,7 +193,7 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
 
           <nav
             aria-label={`${category.label} topics`}
-            className="mt-4 pt-3 border-t border-[#E6E3DA] flex flex-wrap items-center gap-x-6 gap-y-2"
+            className="mt-3 pt-1 flex flex-wrap items-center gap-x-6 gap-y-2"
           >
             <Link
               href={category.href}
@@ -221,13 +221,12 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
         <div className="flex flex-col lg:flex-row gap-10 items-start">
           <SidebarAtoZ items={sidebarItems} currentSlug="" />
 
-          <div className="flex-1 min-w-0 w-full lg:border-l lg:border-[#E2E2E2] lg:pl-10">
+          <div className="flex-1 min-w-0 w-full">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {cards.map((card) => (
                 <section
                   key={card.href}
-                  style={{ borderTopColor: category.color }}
-                  className="bg-white border border-[#E2E2E2] border-t-2 p-6 flex flex-col justify-between transition-colors hover:bg-[#FCFBF8]"
+                  className="bg-white border border-[#E8EDF1] rounded-md p-6 flex flex-col justify-between transition-colors hover:bg-[#FCFBF8]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
@@ -259,7 +258,7 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
                       {card.firstImage && (
                         <Link
                           href={card.href}
-                          className="shrink-0 w-[88px] h-[88px] border border-[#DDD8CC] bg-[#FAF9F5] overflow-hidden block rounded-[2px]"
+                          className="shrink-0 w-[88px] h-[88px] bg-[#FAF9F5] overflow-hidden block rounded-md"
                           aria-hidden="true"
                           tabIndex={-1}
                         >
@@ -280,7 +279,7 @@ export default function SectionHubPage({ category }: { category: NavCategory }) 
                     )}
 
                     {card.previewLinks.length > 0 && (
-                      <ul className="mt-4 pt-3 border-t border-[#EFEFEF] list-none m-0 p-0 space-y-1.5">
+                      <ul className="mt-4 pt-1 list-none m-0 p-0 space-y-1.5">
                         {card.previewLinks.map((pl) => (
                           <li key={pl.href} className="text-[13.5px] leading-snug">
                             {pl.isPdf ? (

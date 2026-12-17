@@ -57,7 +57,7 @@ export default function HomepageHero({ data }: HomepageHeroProps) {
       {/* 1. Modern High-Res Recreation of the 3 Original Sky-Blue Autism Truths Hero Banners */}
       <section
         aria-label="Featured editorial banners"
-        className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-10 border-b border-[#121212]"
+        className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-6 pb-8"
       >
         <div className="relative overflow-hidden rounded-2xl border border-[#7ABCE6] bg-gradient-to-r from-[#8ECAF0] via-[#BCE3FA] to-[#87C5ED] shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px]">
@@ -250,16 +250,16 @@ export default function HomepageHero({ data }: HomepageHeroProps) {
       {/* 2. Three-Column NYT Editorial Feature Strip (Remastered Gallery Photos + Verbatim Mission Pillars) */}
       <section
         aria-label="Core mission pillars"
-        className="max-w-[1380px] mx-auto px-4 sm:px-8 py-10 border-b border-[#E2E2E2]"
+        className="max-w-[1380px] mx-auto px-4 sm:px-8 py-8"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:divide-x md:divide-[#E2E2E2]">
-          {MISSION_PILLARS.map((pillar, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {MISSION_PILLARS.map((pillar) => (
             <article
               key={pillar.kicker}
-              className={`flex flex-col justify-between ${idx > 0 ? "md:pl-8" : ""}`}
+              className="flex flex-col justify-between"
             >
               <div>
-                <div className="overflow-hidden border border-[#E5E5E5] bg-[#FAF9F5] mb-4 aspect-[4/3]">
+                <div className="overflow-hidden rounded-md bg-[#FAF9F5] mb-4 aspect-[4/3]">
                   <img
                     src={pillar.image}
                     alt={pillar.kicker}
@@ -270,10 +270,10 @@ export default function HomepageHero({ data }: HomepageHeroProps) {
                   {pillar.text}
                 </p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#EFEFEF]">
+              <div className="mt-4 pt-1">
                 <Link
                   href={pillar.href}
-                  className="text-[13.5px] text-[#0A6C8F] hover:text-[#C81919] hover:underline underline-offset-4"
+                  className="text-[13.5px] font-medium text-[#0A6C8F] hover:text-[#C81919] hover:underline underline-offset-4"
                 >
                   {pillar.cta} &rarr;
                 </Link>
@@ -291,7 +291,7 @@ export default function HomepageHero({ data }: HomepageHeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Left 6 Cols: Simon Baron-Cohen Curated Research List */}
           <div className="lg:col-span-6">
-            <div className="border-b border-[#121212] pb-2 mb-4 flex items-baseline justify-between">
+            <div className="pb-2 mb-4 flex items-baseline justify-between">
               <h2 className="font-serif text-[22px] font-semibold text-[#121212] m-0">
                 {data.tickerTitle}
               </h2>
@@ -338,7 +338,7 @@ export default function HomepageHero({ data }: HomepageHeroProps) {
           </div>
 
           {/* Right 6 Cols: Playable Dr. Ram Kairam YouTube Lectures */}
-          <div className="lg:col-span-6 lg:border-l lg:border-[#E2E2E2] lg:pl-10">
+          <div className="lg:col-span-6">
             <YouTubeSection compact />
           </div>
         </div>

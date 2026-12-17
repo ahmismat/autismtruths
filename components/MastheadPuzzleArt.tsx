@@ -106,12 +106,12 @@ const LEFT_GRID: TileSpec[] = [
   { row: 2, col: 2, color: "green" },
 ];
 
-// Playful flying pieces drifting organically off the LEFT wing
+// Playful flying pieces drifting organically off the LEFT wing (zero overlap with cluster)
 const LEFT_FLOATING: FloatingPieceSpec[] = [
-  { id: "lf-1", cx: 242, cy: 138, rotate: -19, scale: 0.84, color: "crimson", edges: [1, -1, 1, -1] },
-  { id: "lf-2", cx: 344, cy: 36, rotate: 22, scale: 0.78, color: "orange", edges: [1, 1, -1, -1] },
-  { id: "lf-3", cx: 368, cy: 102, rotate: -14, scale: 0.82, color: "sky", edges: [-1, 1, -1, 1] },
-  { id: "lf-4", cx: 422, cy: 56, rotate: 28, scale: 0.68, color: "green", edges: [1, -1, -1, 1] },
+  { id: "lf-1", cx: 282, cy: 136, rotate: -14, scale: 0.82, color: "crimson", edges: [1, -1, 1, -1] },
+  { id: "lf-2", cx: 352, cy: 28, rotate: 18, scale: 0.8, color: "orange", edges: [1, 1, -1, -1] },
+  { id: "lf-3", cx: 376, cy: 108, rotate: -9, scale: 0.76, color: "sky", edges: [-1, 1, -1, 1] },
+  { id: "lf-4", cx: 412, cy: 56, rotate: 24, scale: 0.62, color: "green", edges: [1, -1, -1, 1] },
 ];
 
 // Independently shaped, uncoordinated RIGHT connected cluster (13 pieces)
@@ -135,12 +135,11 @@ const RIGHT_GRID: TileSpec[] = [
   { row: 2, col: 4, color: "green" },
 ];
 
-// Playful flying pieces drifting organically off the RIGHT wing (non-mirrored!)
+// Playful flying pieces drifting organically off the RIGHT wing (independent 3-piece arc, zero overlap)
 const RIGHT_FLOATING: FloatingPieceSpec[] = [
-  { id: "rf-1", cx: 234, cy: 84, rotate: 16, scale: 0.85, color: "orange", edges: [1, -1, 1, -1] },
-  { id: "rf-2", cx: 348, cy: 48, rotate: -23, scale: 0.78, color: "blue", edges: [-1, 1, 1, -1] },
-  { id: "rf-3", cx: 360, cy: 122, rotate: 20, scale: 0.8, color: "crimson", edges: [1, 1, -1, -1] },
-  { id: "rf-4", cx: 416, cy: 82, rotate: -13, scale: 0.68, color: "amber", edges: [1, -1, -1, 1] },
+  { id: "rf-1", cx: 262, cy: 86, rotate: 11, scale: 0.8, color: "orange", edges: [1, -1, 1, -1] },
+  { id: "rf-2", cx: 356, cy: 36, rotate: -17, scale: 0.78, color: "blue", edges: [-1, 1, 1, -1] },
+  { id: "rf-3", cx: 410, cy: 112, rotate: 14, scale: 0.7, color: "crimson", edges: [1, 1, -1, -1] },
 ];
 
 const S = 60;

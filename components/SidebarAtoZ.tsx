@@ -35,9 +35,9 @@ export default function SidebarAtoZ({ items, currentSlug }: SidebarAtoZProps) {
       </button>
 
       <div
-        className={`${openMobile ? "block" : "hidden"} lg:block bg-[#F2FAFE] border border-[#C6E5F5] p-4 rounded-[3px]`}
+        className={`${openMobile ? "block" : "hidden"} lg:block bg-[#F2FAFE] p-4 rounded-md`}
       >
-        <div className="bg-[#DCF1FC] border-t-2 border-[#0A6C8F] px-3 py-2 mb-3">
+        <div className="bg-[#DCF1FC] px-3 py-2 mb-3 rounded-[3px]">
           <h2 className="font-serif text-[18px] font-semibold text-[#0A5A78] m-0">
             Autism: A to Z
           </h2>
@@ -57,7 +57,7 @@ export default function SidebarAtoZ({ items, currentSlug }: SidebarAtoZProps) {
           />
         </div>
 
-        <ul className="list-none m-0 p-0 max-h-[420px] lg:max-h-[780px] overflow-y-auto divide-y divide-[#D7ECF7]">
+        <ul className="list-none m-0 p-0 max-h-[420px] lg:max-h-[780px] overflow-y-auto space-y-0.5">
           {filteredItems.map((item, idx) => {
             const isPdf = item.href.toLowerCase().includes(".pdf");
             const isActive =

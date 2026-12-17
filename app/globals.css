@@ -110,40 +110,38 @@ h4 {
   margin: 8px 0;
 }
 
-/* Editorial panels replacing heavy 2010 pastel cards */
+/* Clean editorial panels with soft tint and minimal border */
 .at-content .at-card {
-  border-radius: 2px;
+  border-radius: 6px;
   padding: 20px 24px !important;
   background-color: var(--at-paper-warm) !important;
-  border: 1px solid var(--at-rule);
-  border-top: 2px solid var(--at-ink);
+  border: 1px solid #eceae2;
 }
 
 .at-content .at-card-cream {
   background-color: var(--at-parchment) !important;
-  border-top-color: var(--at-terracotta);
+  border-color: #f0e6cc;
 }
 
 .at-content .at-card-cyan {
   background-color: var(--at-aqua-tint) !important;
-  border-top-color: var(--at-teal);
+  border-color: #dcecf4;
 }
 
 .at-content .at-card-blue {
   background-color: var(--at-aqua-tint) !important;
-  border-top-color: var(--at-teal);
+  border-color: #dcecf4;
 }
 
 .at-content .at-card-pink {
   background-color: #fdf7fa !important;
-  border-top-color: var(--at-magenta);
+  border-color: #f3dfe9;
 }
 
 .at-content .at-pill-heading {
   background: transparent !important;
-  border-bottom: 1px solid #d9d6cc;
-  padding: 0 0 10px 0 !important;
-  margin-bottom: 18px;
+  padding: 0 0 6px 0 !important;
+  margin-bottom: 14px;
 }
 
 .at-content h2,
@@ -211,9 +209,8 @@ h4 {
   font-size: 20px !important;
   font-weight: 600 !important;
   color: #0a5a78;
-  padding: 0 0 8px 0;
-  border-bottom: 1px solid #d4e4ec;
-  margin: 28px 0 12px 0;
+  padding: 0 0 4px 0;
+  margin: 28px 0 10px 0;
 }
 
 .at-content ul.titlw_sub_list {
@@ -363,9 +360,8 @@ h4 {
 
 .at-content .at-figure {
   margin: 18px 0;
-  padding: 8px;
-  background-color: #f0f8fc;
-  border: 1px solid #c7e2f0;
+  border-radius: 6px;
+  overflow: hidden;
   max-width: 340px;
   width: 100%;
 }

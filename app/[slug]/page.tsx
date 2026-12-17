@@ -80,9 +80,8 @@ export default async function SubPage({
       <div
         style={{
           backgroundColor: category ? category.softBg : "#FAF9F5",
-          borderTopColor: category ? category.color : "#0A6C8F",
         }}
-        className="w-full border-t-2 border-b border-[#E2E2E2]"
+        className="w-full"
       >
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-5 pb-4">
           <div className="flex flex-wrap items-center gap-3 text-[12px] tracking-[0.06em] text-[#666666] mb-1.5">
@@ -113,7 +112,7 @@ export default async function SubPage({
           {category && category.items.length > 1 && (
             <nav
               aria-label={`${category.label} topics`}
-              className="mt-4 pt-3 border-t border-[#E6E3DA] flex flex-wrap items-center gap-x-6 gap-y-2"
+              className="mt-3 pt-1 flex flex-wrap items-center gap-x-6 gap-y-2"
             >
               <Link
                 href={category.href}
@@ -152,7 +151,7 @@ export default async function SubPage({
         <div className="flex flex-col lg:flex-row gap-10 items-start">
           <SidebarAtoZ items={sidebarItems} currentSlug={slug} />
 
-          <article className="flex-1 min-w-0 w-full lg:border-l lg:border-[#E2E2E2] lg:pl-10">
+          <article className="flex-1 min-w-0 w-full">
             {isContact ? (
               <ContactForm />
             ) : (

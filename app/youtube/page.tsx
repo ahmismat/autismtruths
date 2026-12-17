@@ -21,8 +21,8 @@ export default function YouTubeLecturesPage() {
     <div className="w-full bg-white">
       {/* Crisp Section Header tinted with the original About Autism Truths palette */}
       <div
-        style={{ backgroundColor: category.softBg, borderTopColor: category.color }}
-        className="w-full border-t-2 border-b border-[#E2E2E2]"
+        style={{ backgroundColor: category.softBg }}
+        className="w-full"
       >
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 pt-5 pb-4">
           <div className="flex flex-wrap items-center gap-3 text-[12px] tracking-[0.06em] text-[#666666] mb-1.5">
@@ -40,7 +40,7 @@ export default function YouTubeLecturesPage() {
 
           <nav
             aria-label={`${category.label} topics`}
-            className="mt-4 pt-3 border-t border-[#E6E3DA] flex flex-wrap items-center gap-x-6 gap-y-2"
+            className="mt-3 pt-1 flex flex-wrap items-center gap-x-6 gap-y-2"
           >
             <Link
               href={category.href}
@@ -77,7 +77,7 @@ export default function YouTubeLecturesPage() {
         <div className="flex flex-col lg:flex-row gap-10 items-start">
           <SidebarAtoZ items={sidebarItems} currentSlug="" />
 
-          <article className="flex-1 min-w-0 w-full lg:border-l lg:border-[#E2E2E2] lg:pl-10">
+          <article className="flex-1 min-w-0 w-full">
             <div className="mb-7 pb-5 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
               <div>
                 <h2 className="font-serif text-[28px] font-semibold text-[#121212] leading-tight m-0">

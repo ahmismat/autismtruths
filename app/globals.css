@@ -86,6 +86,15 @@ h4 {
   color: var(--at-ink);
 }
 
+.at-content sup.at-fn {
+  font-size: 0.7em !important;
+  line-height: 0 !important;
+  vertical-align: super;
+  color: var(--at-teal);
+  font-weight: 500;
+  margin-left: 1px;
+}
+
 .at-content table {
   width: 100% !important;
   max-width: 100% !important;

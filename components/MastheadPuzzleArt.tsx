@@ -108,25 +108,25 @@ const LEFT_GRID: TileSpec[] = [
 
 // Playful flying pieces drifting organically off the LEFT wing (zero overlap with cluster)
 const LEFT_FLOATING: FloatingPieceSpec[] = [
-  { id: "lf-1", cx: 282, cy: 136, rotate: -14, scale: 0.82, color: "crimson", edges: [1, -1, 1, -1] },
-  { id: "lf-2", cx: 352, cy: 28, rotate: 18, scale: 0.8, color: "orange", edges: [1, 1, -1, -1] },
-  { id: "lf-3", cx: 376, cy: 108, rotate: -9, scale: 0.76, color: "sky", edges: [-1, 1, -1, 1] },
-  { id: "lf-4", cx: 412, cy: 56, rotate: 24, scale: 0.62, color: "green", edges: [1, -1, -1, 1] },
+  { id: "lf-1", cx: 288, cy: 140, rotate: -14, scale: 0.78, color: "crimson", edges: [1, -1, 1, -1] },
+  { id: "lf-2", cx: 354, cy: 30, rotate: 18, scale: 0.78, color: "orange", edges: [1, 1, -1, -1] },
+  { id: "lf-3", cx: 378, cy: 112, rotate: -10, scale: 0.74, color: "sky", edges: [-1, 1, -1, 1] },
+  { id: "lf-4", cx: 416, cy: 58, rotate: 24, scale: 0.62, color: "green", edges: [1, -1, -1, 1] },
 ];
 
-// Independently shaped, uncoordinated RIGHT connected cluster (13 pieces)
-// Row 0: 5 pieces | Row 1: 3 pieces (playful notch!) | Row 2: 5 pieces
+// Independently shaped, uncoordinated RIGHT connected cluster (13 pieces, natural organic step)
+// Row 0: 4 pieces | Row 1: 4 pieces | Row 2: 5 pieces
 const RIGHT_GRID: TileSpec[] = [
   // Row 0 (cols counted inward from right edge)
   { row: 0, col: 0, color: "teal" },
   { row: 0, col: 1, color: "amber" },
   { row: 0, col: 2, color: "blue" },
   { row: 0, col: 3, color: "crimson" },
-  { row: 0, col: 4, color: "sky" },
-  // Row 1 (inward notch where a piece pops out)
+  // Row 1
   { row: 1, col: 0, color: "orange" },
   { row: 1, col: 1, color: "green" },
   { row: 1, col: 2, color: "sky" },
+  { row: 1, col: 3, color: "orange" },
   // Row 2
   { row: 2, col: 0, color: "blue" },
   { row: 2, col: 1, color: "crimson" },
@@ -135,11 +135,11 @@ const RIGHT_GRID: TileSpec[] = [
   { row: 2, col: 4, color: "green" },
 ];
 
-// Playful flying pieces drifting organically off the RIGHT wing (independent 3-piece arc, zero overlap)
+// Playful flying pieces drifting freely in open space off the RIGHT wing (zero cramped wedges)
 const RIGHT_FLOATING: FloatingPieceSpec[] = [
-  { id: "rf-1", cx: 262, cy: 86, rotate: 11, scale: 0.8, color: "orange", edges: [1, -1, 1, -1] },
-  { id: "rf-2", cx: 356, cy: 36, rotate: -17, scale: 0.78, color: "blue", edges: [-1, 1, 1, -1] },
-  { id: "rf-3", cx: 410, cy: 112, rotate: 14, scale: 0.7, color: "crimson", edges: [1, 1, -1, -1] },
+  { id: "rf-1", cx: 308, cy: 38, rotate: -15, scale: 0.78, color: "sky", edges: [1, -1, 1, -1] },
+  { id: "rf-2", cx: 364, cy: 102, rotate: 16, scale: 0.76, color: "blue", edges: [-1, 1, 1, -1] },
+  { id: "rf-3", cx: 412, cy: 54, rotate: -21, scale: 0.64, color: "crimson", edges: [1, 1, -1, -1] },
 ];
 
 const S = 60;
@@ -158,14 +158,14 @@ const LEFT_BOTTOM_EDGES: Record<string, -1 | 1> = {
 };
 
 const RIGHT_RIGHT_EDGES: Record<string, -1 | 1> = {
-  "0,0": -1, "0,1": 1, "0,2": 1, "0,3": -1, "0,4": 1,
-  "1,0": 1, "1,1": -1, "1,2": 1,
+  "0,0": -1, "0,1": 1, "0,2": 1, "0,3": -1,
+  "1,0": 1, "1,1": -1, "1,2": 1, "1,3": -1,
   "2,0": -1, "2,1": 1, "2,2": -1, "2,3": 1, "2,4": -1,
 };
 
 const RIGHT_BOTTOM_EDGES: Record<string, -1 | 1> = {
-  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1, "0,4": 1,
-  "1,0": -1, "1,1": 1, "1,2": -1,
+  "0,0": 1, "0,1": -1, "0,2": 1, "0,3": -1,
+  "1,0": -1, "1,1": 1, "1,2": -1, "1,3": 1,
 };
 
 function renderWingPaths(
